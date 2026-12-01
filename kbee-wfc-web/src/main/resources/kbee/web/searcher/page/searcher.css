@@ -1126,6 +1126,12 @@ s
 .kbee .kbsearcher  .ui-button {border:none; color: inherit; padding: 0; background: none; font-size: inherit; line-height: inherit;}
 
 	
+.kbee .kbsearcher .relation-values li {
+    position: static;
+    display: flow-root;
+        padding: 6px 0;
+}
+	
 /** --------------- */
 
 

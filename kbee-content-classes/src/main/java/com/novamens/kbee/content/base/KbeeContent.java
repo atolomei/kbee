@@ -187,10 +187,10 @@ public abstract class KbeeContent extends AbstractObject implements Versionable<
 		    updatable = false,
 		    nullable = false
 		)
-		@Cache(
-		    usage = CacheConcurrencyStrategy.READ_WRITE,
-		    region = "content"
-		)
+//		@Cache(
+//		    usage = CacheConcurrencyStrategy.READ_WRITE,
+//		    region = "content"
+//		)
 	List<Relation> reverserelations = new ArrayList<Relation>();
 	
 	/** eForms deleted with content */
