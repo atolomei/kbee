@@ -288,69 +288,97 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 	}
 	
 	private QueryResponse getMembersResponse(ResultSet resultSet) {
-		try {
-			Assert.isInstanceOf(SolrResultSet.class, resultSet);
-			SolrResultSet solrResultSet = (SolrResultSet)resultSet;
-			SolrQuery query = new SolrQuery();
-			
-			String stm = ((com.novamens.solr.indexer.query.SolrQuery)solrResultSet.getQuery()).getSolrStatement();
-			String fq = ((com.novamens.solr.indexer.query.SolrQuery)solrResultSet.getQuery()).getSolrFilterStatement();
-			
-			if ((stm==null || "".equals(stm)) && fq!=null && !"".equals(fq)) {
-				query.setQuery(fq);
-			}
-			else {
-				query.setQuery(stm);
-				if (fq!=null)
-				query.setFilterQueries(fq);
-			}
-			query.setStart(0);
-			query.setRows(1);
-	
-			query.setHighlight(false);
-			query.set("df", "text");
-			
-			query.setFields(((com.novamens.solr.indexer.query.SolrQuery)solrResultSet.getQuery()).fields());
-			
-			query.setIncludeScore(false);
-			
-			query.setFacet(true);
-			query.setFacetMinCount(1);
-			query.setFacetLimit(-1);
-			
-			query.add("facet.range", getName());
-			query.add("f."+getName()+".facet.range.start","NOW/MONTH-240MONTH");
-			query.add("f."+getName()+".facet.range.end","NOW/MONTH");
-			query.add("f."+getName()+".facet.range.gap","+1MONTH");
-			String intervals[] = { DateRange.MINUTES.criteria(), 
-					DateRange.HOUR.criteria(), 
-					DateRange.TODATE.criteria(), 
-					DateRange.WEEK.criteria(), 
-					DateRange.MONTH.criteria(), 
-					DateRange.ALL.criteria() 
-			};
-			query.addIntervalFacets(getName(), intervals);	
-	
-			BooleanQuery.setMaxClauseCount(2048);
-			
-			long t1=0, t2;
-			
-			if (logger.isDebugEnabled())
-				t1 = System.currentTimeMillis();
-	
-			QueryResponse response = solrResultSet.getIndex().getServer().query(query);
-			
-			if (logger.isDebugEnabled()) {
-				t2 = System.currentTimeMillis();
-				logger.debug("Solr Range Query: "+(t2-t1));
-			}
-			
-			return response;
-		}
-		catch (SolrServerException | IOException e) {
-			logger.error(e);
-			return null;
-		}
+
+	    try {
+	        Assert.isInstanceOf(SolrResultSet.class, resultSet);
+
+	        SolrResultSet solrResultSet = (SolrResultSet) resultSet;
+
+	        SolrQuery query = new SolrQuery();
+
+	        String stm = ((com.novamens.solr.indexer.query.SolrQuery)
+	                solrResultSet.getQuery()).getSolrStatement();
+
+	        String fq = ((com.novamens.solr.indexer.query.SolrQuery)
+	                solrResultSet.getQuery()).getSolrFilterStatement();
+
+	        if ((stm == null || "".equals(stm)) 
+	                && fq != null && !"".equals(fq)) {
+
+	            query.setQuery(fq);
+
+	        } else {
+
+	            query.setQuery(stm);
+
+	            if (fq != null) {
+	                query.setFilterQueries(fq);
+	            }
+	        }
+
+	        query.setStart(0);
+	        query.setRows(1);
+	        query.setHighlight(false);
+	        
+	        
+	        query.set("defType", "edismax");
+	        query.set("qf", "title^3.0 metainfo^2.0 text^1.0 portaltext^1.0");
+	        query.set("mm", "100%");
+
+	        query.setFields(
+	                ((com.novamens.solr.indexer.query.SolrQuery)
+	                        solrResultSet.getQuery()).fields());
+
+	        query.setIncludeScore(false);
+	        query.setFacet(true);
+	        query.setFacetMinCount(1);
+	        query.setFacetLimit(-1);
+
+	        query.add("facet.range", getName());
+
+	        query.add("f." + getName() + ".facet.range.start",
+	                "NOW/MONTH-240MONTH");
+
+	        query.add("f." + getName() + ".facet.range.end",
+	                "NOW/MONTH+1MONTH");
+
+	        query.add("f." + getName() + ".facet.range.gap",
+	                "+1MONTH");
+
+	        String[] intervals = {
+	                DateRange.MINUTES.criteria(),
+	                DateRange.HOUR.criteria(),
+	                DateRange.TODATE.criteria(),
+	                DateRange.WEEK.criteria(),
+	                DateRange.MONTH.criteria(),
+	                DateRange.ALL.criteria()
+	        };
+
+	        query.addIntervalFacets(getName(), intervals);
+
+	        BooleanQuery.setMaxClauseCount(2048);
+
+	        long t1 = 0, t2;
+
+	        if (logger.isDebugEnabled()) {
+	            t1 = System.currentTimeMillis();
+	        }
+
+	        QueryResponse response =
+	                solrResultSet.getIndex().getServer().query(query);
+
+	        if (logger.isDebugEnabled()) {
+	            t2 = System.currentTimeMillis();
+	            logger.debug("Solr Range Query: " + (t2 - t1));
+	        }
+
+	        return response;
+
+	    } catch (SolrServerException | IOException e) {
+
+	        logger.error(e);
+	        return null;
+	    }
 	}
 	
 	private Member getMember(org.apache.solr.client.solrj.response.IntervalFacet.Count count, DateRange range) {

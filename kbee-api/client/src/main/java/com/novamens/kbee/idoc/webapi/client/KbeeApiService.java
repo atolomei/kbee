@@ -42,7 +42,7 @@ import kbee.api.model.ApiClassifier;
 import kbee.api.model.ApiDataSet;
 import kbee.api.model.IEmailTemplate;
 import kbee.api.model.IError;
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IForm;
 import kbee.api.model.IGroup;
 import kbee.api.model.ILauncher;
@@ -214,8 +214,8 @@ public class KbeeApiService implements ApiService {
 		return exchange(getUrl()+"/"+getDomain()+"/libraries", HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<List<ILibrary>>() {} );
 	}
 	
-	public List<IFacet> getFacets() {
-		return exchange(getUrl()+"/"+getDomain()+"/facets", HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<List<IFacet>>() {} );
+	public List<ApiFacet> getFacets() {
+		return exchange(getUrl()+"/"+getDomain()+"/facets", HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<List<ApiFacet>>() {} );
 	}	
 	
 	public List<ITemplate> getTemplates() {

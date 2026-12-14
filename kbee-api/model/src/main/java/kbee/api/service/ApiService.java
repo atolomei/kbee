@@ -13,7 +13,7 @@ import kbee.api.model.ApiValue;
 import kbee.api.model.ApiClassifier;
 import kbee.api.model.ApiDataSet;
 import kbee.api.model.IEmailTemplate;
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IForm;
 import kbee.api.model.IGroup;
 import kbee.api.model.ILauncher;
@@ -58,7 +58,7 @@ public interface ApiService {
 	
 	public List<ILibrary> getLibraries();
 	
-	public List<IFacet> getFacets();
+	public List<ApiFacet> getFacets();
 	
 	public ApiToken getToken();
 	

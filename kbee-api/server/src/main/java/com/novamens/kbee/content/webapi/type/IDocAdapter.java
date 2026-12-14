@@ -60,7 +60,7 @@ public class IDocAdapter implements Adapter<KbeeIDoc, ApiFile> {
 	/** ------------------------------------------------------------------------------------------------------------------------
 	 */
 	public IDocAdapter(boolean includecrc) {
-		this("0", ApiViewMode.Grid, includecrc, false, false);
+		this("0", ApiViewMode.Minimal, includecrc, false, false);
 	}
 	
 	/** ------------------------------------------------------------------------------------------------------------------------
@@ -102,21 +102,25 @@ public class IDocAdapter implements Adapter<KbeeIDoc, ApiFile> {
 		String subtitle = kbeeidoc.getService(ContentService.class).getPortalSubtitle();
 		idoc.setSubtitle(subtitle);
 		
-		idoc.setDomain(kbeeidoc.getDomain().getName());
-		idoc.setDomainRef(new ApiProxy(String.valueOf(kbeeidoc.getDomain().getId()), 
-				kbeeidoc.getDomain().getName(), 
-				UriHelper.getUri(kbeeidoc.getDomain()), 
-				"domain"));
-		idoc.setApplication(kbeeidoc.getSource()!=null ? kbeeidoc.getSource().getName() : null);
-		idoc.setClassName(kbeeidoc.getContentTemplate().getName());
-		idoc.setContentClass(new ApiProxy(kbeeidoc.getContentTemplate().getDisplayName(), UriHelper.getUri(kbeeidoc.getContentTemplate()), "template"));
-		idoc.setState(kbeeidoc.getState().name());
-		idoc.setLastModifiedDate(kbeeidoc.getLastModifiedOffsetDateTime());
-		idoc.setLastModifiedUser(new ApiProxy(kbeeidoc.getLastModifiedUser().getDisplayName(), UriHelper.getUri(kbeeidoc.getLastModifiedUser()), "user"));
-		if (kbeeidoc.getPreviousVersion()!=null)
-		idoc.setPreviousVersion(new ApiProxy(kbeeidoc.getPreviousVersion().getTitle(), UriHelper.getUri(kbeeidoc.getPreviousVersion()), "file"));
+		if (!viewMode.equals(ApiViewMode.Minimal)) {
+			idoc.setDomain(kbeeidoc.getDomain().getName());
+			idoc.setDomainRef(new ApiProxy(String.valueOf(kbeeidoc.getDomain().getId()), 
+					kbeeidoc.getDomain().getName(), 
+					UriHelper.getUri(kbeeidoc.getDomain()), 
+					"domain"));
+			idoc.setApplication(kbeeidoc.getSource()!=null ? kbeeidoc.getSource().getName() : null);
+			idoc.setClassName(kbeeidoc.getContentTemplate().getName());
+			idoc.setContentClass(new ApiProxy(kbeeidoc.getContentTemplate().getDisplayName(), UriHelper.getUri(kbeeidoc.getContentTemplate()), "template"));
+			idoc.setState(kbeeidoc.getState().name());
+			idoc.setLastModifiedDate(kbeeidoc.getLastModifiedOffsetDateTime());
+			idoc.setLastModifiedUser(new ApiProxy(kbeeidoc.getLastModifiedUser().getDisplayName(), UriHelper.getUri(kbeeidoc.getLastModifiedUser()), "user"));
+			if (kbeeidoc.getPreviousVersion()!=null)
+			idoc.setPreviousVersion(new ApiProxy(kbeeidoc.getPreviousVersion().getTitle(), UriHelper.getUri(kbeeidoc.getPreviousVersion()), "file"));
 
-		if (ApiViewMode.All.equals(viewMode) ||
+		}
+
+		if (ApiViewMode.Minimal.equals(viewMode) ||
+			ApiViewMode.All.equals(viewMode) ||
 			ApiViewMode.Grid.equals(viewMode)) {
 			List<ApiAttributeValues> values = new ArrayList<>();
 			values.addAll(getClassification(kbeeidoc));
@@ -194,19 +198,27 @@ public class IDocAdapter implements Adapter<KbeeIDoc, ApiFile> {
 				}
 				if (attributevalues==null) {
 					ApiAttributeProxy attribute = new ApiAttributeProxy();
-					attribute.setId(String.valueOf(classifier.getId()));		
+					if (!ApiViewMode.Minimal.equals(viewMode)) {
+						attribute.setId(String.valueOf(classifier.getId()));		
+						attribute.setHRef(UriHelper.getUri(classifier));		
+						attribute.setRel("classifier");
+					}
 					attribute.setHRef(UriHelper.getUri(classifier));		
-					attribute.setRel("classifier");
 					attribute.setName(classifier.getName());
 					attributevalues = new ApiAttributeValues(attribute);
 					values.add(attributevalues);
 				}
 				DataSetMember member = classification.getDataSetMember();
 				ApiValue value = new ApiValue();
-				value = (new IValueAdapter(ApiViewMode.Attributes)).adapt(member);
+				value = (new IValueAdapter(viewMode)).adapt(member);
 				attributevalues.addValue(value);
 			}
-		}		
+		}	
+		if (ApiViewMode.Minimal.equals(viewMode)) {
+			for (ApiAttributeValues value : values) {
+				value.getAttribute().setHRef(null);
+			}
+		}
 		return values;
 	}
 	
@@ -216,9 +228,11 @@ public class IDocAdapter implements Adapter<KbeeIDoc, ApiFile> {
 		List<ApiAttributeValues> values = new ArrayList<>();
 		for (AttributeTemplate template : kbeeidoc.getContentTemplate().getAttributes()) {
 			ApiAttributeProxy iattribute = new ApiAttributeProxy();
-			iattribute.setId(String.valueOf(template.getAttribute().getId()));		
-			iattribute.setHRef(UriHelper.getUri(template.getAttribute()));		
-			iattribute.setRel("attribute");
+			if (!ApiViewMode.Minimal.equals(viewMode)) {
+				iattribute.setId(String.valueOf(template.getAttribute().getId()));		
+				iattribute.setHRef(UriHelper.getUri(template.getAttribute()));		
+				iattribute.setRel("attribute");
+			}
 			iattribute.setName(template.getAttribute().getName());
 			ApiAttributeValues attributevalues = new ApiAttributeValues(iattribute);
 			for (String value : kbeeidoc.getAttributeValues(template.getAttribute())) {

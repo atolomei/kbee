@@ -26,7 +26,6 @@ import kbee.web.searcher.panel.SearcherResultsBrowser;
 import kbee.web.searcher.searchform.SearcherOnChangeEvent;
 
 public class SearcherResultsPage extends AbstractSearcherPage<Void> {
-	
 	private static final long serialVersionUID = 1L;
 
 	private static Logger logger = Logger.getLogger(SearcherResultsPage.class.getName());
@@ -134,10 +133,25 @@ public class SearcherResultsPage extends AbstractSearcherPage<Void> {
 		super.onInitialize();
 		setPageTitle(getLabel("results"));
 		if (hasPermissions()) {
-			add(new SearcherResultsBrowser("searcher", (query != null) ? query : new SearcherSiteQuery(getSiteModel().getObject(), getIndex()), getSiteModel()));
+			add(new SearcherResultsBrowser("searcher", (query != null) 
+				? query 
+				: newQuery(), 
+				getSiteModel()));
 		} else {
 			addOrReplace(new ErrorNotAuthorizedPanel<>("searcher"));
 		}
+	}
+	
+	protected Query newQuery() {
+		PageParameters pageParameters =  getPageParameters();
+		Map<String, Object> queryParameters = new HashMap<>();
+		if (pageParameters!=null && pageParameters.get("text")!=null) {
+			queryParameters.put("text", pageParameters.get("text").toString());
+		}
+		Query query =  new SearcherSiteQuery(getSiteModel().getObject(), 
+			getIndex(), 
+			queryParameters);
+		return query;
 	}
 
 	protected Query getQuery() {
@@ -160,15 +174,15 @@ public class SearcherResultsPage extends AbstractSearcherPage<Void> {
 
 	protected String getPageType() {
 		return "search-results";
-	} // con | det
+	} 
 
 	protected String getContentTitle() {
 		return null;
-	} // content title or user title,
+	} 
 
 	protected String getStatsPageTitle() {
 		return "search results";
-	} // for console page, it is the name of the console
+	} 
 
 	protected Long getStatsPageId() {
 		return Long.valueOf(0);
@@ -176,10 +190,9 @@ public class SearcherResultsPage extends AbstractSearcherPage<Void> {
 
 	protected String getObjectId() {
 		return null;
-	} // for user, domain, ...
+	} 
 
 	protected String getContentId() {
 		return null;
-	} // for content
-
+	} 
 }

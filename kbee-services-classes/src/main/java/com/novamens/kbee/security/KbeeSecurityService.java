@@ -160,7 +160,7 @@ public class KbeeSecurityService implements SecurityService, EventListener {
 	private static final String ISSUER = "kbee";
 	private static final String KEY_ID = "kbee-internal-key-1";
 
-	private static final String ACCESS_AUDIENCE = "kbee-rag";
+	private static final String ACCESS_AUDIENCE = "kbee-user";
 	private static final String REFRESH_AUDIENCE = "kbee-auth";
 
 	private static final long REFRESH_TOKEN_LIFETIME =

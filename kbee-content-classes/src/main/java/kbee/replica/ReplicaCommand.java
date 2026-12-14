@@ -13,7 +13,7 @@ import com.novamens.transaction.Transaction;
 import kbee.api.model.ApiValue;
 import kbee.api.model.ApiClassifier;
 import kbee.api.model.ApiDataSet;
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IGroup;
 import kbee.api.model.ILauncherGroup;
 import kbee.api.model.ILibrary;
@@ -263,7 +263,7 @@ public class ReplicaCommand extends AsyncCommand {
 //
 	
 	protected Replicator<?> getFacetsReplicator() throws ContentMgmtException {
-		return new ListReplicator<IFacet>(getReplica(),
+		return new ListReplicator<ApiFacet>(getReplica(),
 			(api) -> api.getFacets(),
 			(remoteObject) -> new FacetReplicaHandler(getReplica(), remoteObject));
 	}

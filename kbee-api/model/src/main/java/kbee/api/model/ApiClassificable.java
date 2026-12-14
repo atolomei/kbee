@@ -10,9 +10,11 @@ public class ApiClassificable extends ApiObject {
 	private List<ApiAttributeValues> attributes;
 	
 	public List<ApiAttributeValues> getAttributes() {
-		if (seededattributes==null) seededattributes = new ArrayList<ApiAttributeValues>();
-		if (attributes==null) attributes = new ArrayList<ApiAttributeValues>();
-		return !seededattributes.isEmpty() ? seededattributes : attributes;
+		//if (seededattributes==null) seededattributes = new ArrayList<>();
+		//if (attributes==null) attributes = new ArrayList<>();
+		return seededattributes!=null && !seededattributes.isEmpty() 
+			? seededattributes 
+			: attributes;
 	}
 	
 	public void setAttributes(List<ApiAttributeValues> values) {

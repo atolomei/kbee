@@ -2,12 +2,16 @@ package kbee.api.model;
 
 import java.util.List;
 
-public class IFacet extends ApiObject {
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+
+@JsonInclude(Include.NON_NULL)
+public class ApiFacet extends ApiObject {
 	private static final long serialVersionUID = 1L;
 
 	private String name;
 	private List<IKeyValue> visibility;
-	private List<IMember> values;
+	private List<ApiMember> values;
 	
 	public String getName() {
 		return name;
@@ -25,11 +29,11 @@ public class IFacet extends ApiObject {
 		this.visibility = visibility;
 	}
 
-	public List<IMember> getValues() {
+	public List<ApiMember> getValues() {
 		return values;
 	}
 
-	public void setValues(List<IMember> values) {
+	public void setValues(List<ApiMember> values) {
 		this.values = values;
 	}
 

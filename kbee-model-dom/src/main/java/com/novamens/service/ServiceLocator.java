@@ -17,7 +17,9 @@ public abstract class ServiceLocator {
 	}
 	
 	public static <T extends SystemService> T getService(Class<T> service) {
-    		return getInstance()._getService(service);
+
+		
+		return getInstance()._getService(service);
 	}
 	
 	abstract protected <T extends ObjectService> T _getService(Object object, Class<T> service);

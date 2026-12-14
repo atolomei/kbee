@@ -10,18 +10,18 @@ import com.novamens.indexer.service.Index;
 import com.novamens.kbee.content.multidimensional.KbeeFacetWrapper;
 import com.novamens.kbee.json.KbeeJson;
 
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IKeyValue;
 
-public class FacetReplicaHandler extends AbstractReplicaHandler<IFacet, KbeeFacetWrapper> {
+public class FacetReplicaHandler extends AbstractReplicaHandler<ApiFacet, KbeeFacetWrapper> {
 
-	public FacetReplicaHandler(Replica replica, IFacet ifacet) {
+	public FacetReplicaHandler(Replica replica, ApiFacet ifacet) {
 		super(replica, ifacet);
 	}
 	
 	@Override
 	protected void replicateIn(KbeeFacetWrapper local) {
-		IFacet remote = getObject();
+		ApiFacet remote = getObject();
 		local.setDisplayName(remote.getDisplayName());
 		KbeeJson visibility = new KbeeJson();
 		for (IKeyValue keyvalue : remote.getVisibility()) {
@@ -35,7 +35,7 @@ public class FacetReplicaHandler extends AbstractReplicaHandler<IFacet, KbeeFace
 	
 	@Override
 	protected KbeeFacetWrapper createLocal() {
-		IFacet remote = getObject();
+		ApiFacet remote = getObject();
 		KbeeFacetWrapper wrapper = null;
 		Facet local = null;
 		for (Facet facet : getFacets()) {

@@ -24,6 +24,7 @@ import kbee.api.model.ApiObject;
 import kbee.api.model.ApiProcedure;
 import kbee.api.model.ApiProxy;
 import kbee.api.model.ApiSearch;
+import kbee.api.model.ApiSearchResult;
 import kbee.api.model.ApiValue;
 import kbee.api.model.ApiViewMode;
 import kbee.api.model.IActivityProxy;
@@ -34,7 +35,7 @@ import kbee.api.model.ApiDataSet;
 import kbee.api.model.IDevice;
 import kbee.api.model.IEmailTemplate;
 import kbee.api.model.IError;
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IFieldValue;
 import kbee.api.model.IForm;
 import kbee.api.model.ApiFormData;
@@ -197,6 +198,8 @@ import com.novamens.kbee.content.webapi.type.IPendingTaskProxyAdapter;
 import com.novamens.kbee.content.webapi.type.IPersonAdapter;
 import com.novamens.kbee.content.webapi.type.ListAdapter;
 import com.novamens.kbee.content.webapi.type.ResultSetAdapter;
+import com.novamens.kbee.content.webapi.type.SearchResultAdapter;
+import com.novamens.kbee.content.webapi.type.SingleResultAdapter;
 import com.novamens.kbee.content.webapi.type.UriHelper;
 import com.novamens.kbee.content.workflow.KbeeContext;
 import com.novamens.kbee.content.workflow.KbeeWorkflowActivity;
@@ -501,11 +504,11 @@ public class ApiController {
             @ApiResponse(code = 403, message = "1010 - Access denied"),
             @ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/facets", method = RequestMethod.GET)
-    public ResponseEntity<List<IFacet>> getFacets(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
+    public ResponseEntity<List<ApiFacet>> getFacets(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
         su(domainname);
-        List<IFacet> facets = (new ListAdapter<Facet, IFacet>(new IFacetAdapter())).adapt(getApiDao().getFacets(getDomain()));
-        return new ResponseEntity<List<IFacet>>(facets, HttpStatus.OK);
+        List<ApiFacet> facets = (new ListAdapter<Facet, ApiFacet>(new IFacetAdapter())).adapt(getApiDao().getFacets(getDomain()));
+        return new ResponseEntity<List<ApiFacet>>(facets, HttpStatus.OK);
     }    
 
     /**
@@ -1515,44 +1518,16 @@ public class ApiController {
         try {
         	
             boolean facetsValue = false;
-//            if (facets.isPresent()) {
-//            	facetsValue = facets.get(); 
-//            }
-//            
             List<String> membersValue = new ArrayList<String>();
-//            if (members.isPresent()) {
-//            	membersValue = members.get(); 
-//            }
-//            
             String sortCriteria = null;
-//            if (sort.isPresent()) {
-//            	sortCriteria = sort.get();
-//            }
-//            
             User user = getUser();
-//            
-//            
-//            resultSet = getApiDao().getFiles(
-//            		library, 
-//            		search.getFilters(), 
-//            		search.getSort(), 
-//            		search.getFacets());
-//            
             
             
             resultSet = getApiDao().getMonitorActivities(membersValue, sortCriteria, facetsValue);
             
-//            if (offset.isPresent()) {
-//            	int value = offset.get().intValue();
-//            	value++;
-//                resultSet.absolute(value);
-//            }
 
             int pageSizeValue = 25;
-//            if (pageSize.isPresent()) {
-//                pageSizeValue = pageSize.get();
-//            }
-
+            
             IResponse<ApiActivity> iResultSet = (new ResultSetAdapter<Content, ApiActivity>(
             		((KbeeUser)user).getDomain(),
             		"monitor",
@@ -1733,11 +1708,12 @@ public class ApiController {
             @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n"
-            	+ "1275 - Device not found"),
+            @ApiResponse(code = 404, message = 
+            	"1200 - Domain not found\n"+  
+            	"1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/files", method = RequestMethod.POST)
-    public ResponseEntity<IResponse<ApiFile>> searchFiles(
+    public ResponseEntity<IResponse<ApiSearchResult>> searchFiles(
         @PathVariable("domain") String domain,
         @RequestBody ApiSearch search,
         @RequestHeader(value="Device", required=false) String deviceId) { 
@@ -1752,7 +1728,8 @@ public class ApiController {
         	
             Library library = null;
             if (search.getSite()!=null) {
-              	library = getApiDao().findLibraryById(Long.valueOf(search.getSite()));
+              	Site site = getApiDao().findSiteByName(search.getSite());
+              	library = site.getLibrary();
             }
             
             resultSet = getApiDao().getFiles(
@@ -1765,14 +1742,14 @@ public class ApiController {
            	if (offset==0) offset=1;
             resultSet.absolute(offset);
  
-            IResponse<ApiFile> iResultSet = (new ResultSetAdapter<KbeeIDoc, ApiFile>(
+            IResponse<ApiSearchResult> iResultSet = (new SearchResultAdapter(
             		((KbeeUser)getUser()).getDomain(),
             		library!=null ? library.getKey() : "all",
-            		new IDocAdapter(false), 
+            		new SingleResultAdapter(), 
             		search.getPageSize(), 
             		search.getFacets())).adapt(resultSet);
             
-            return new ResponseEntity<IResponse<ApiFile>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<IResponse<ApiSearchResult>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);

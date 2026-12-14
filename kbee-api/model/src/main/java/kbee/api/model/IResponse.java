@@ -10,7 +10,7 @@ public class IResponse<T> implements Serializable {
 	private long size;
 	private long offset = 0;
 	private long pageSize;
-	private List<IFacet> facets;
+	private List<ApiFacet> facets;
 	
 	public void setPage(List<T> page) {
 		this.page = page;
@@ -48,11 +48,11 @@ public class IResponse<T> implements Serializable {
 		return pageSize;
 	}
 	
-	public List<IFacet> getFacets() {
+	public List<ApiFacet> getFacets() {
 		return facets;
 	}
 
-	public void setFacets(List<IFacet> facets) {
+	public void setFacets(List<ApiFacet> facets) {
 		this.facets = facets;
 	}
 }

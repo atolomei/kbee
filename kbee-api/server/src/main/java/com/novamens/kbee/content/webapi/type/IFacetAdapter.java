@@ -7,17 +7,17 @@ import com.novamens.indexer.query.Facet;
 import com.novamens.kbee.content.multidimensional.KbeeFacetWrapper;
 import com.novamens.kbee.json.KbeeJson;
 
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IKeyValue;
 
-public class IFacetAdapter implements Adapter<Facet, IFacet> {
+public class IFacetAdapter implements Adapter<Facet, ApiFacet> {
 	
 	public IFacetAdapter() {
 	}
 	
-	public IFacet adapt(Facet facet) {
+	public ApiFacet adapt(Facet facet) {
 		
-		IFacet ifacet = new IFacet();
+		ApiFacet ifacet = new ApiFacet();
 		
 		ifacet.setId(String.valueOf(facet.getId()));
 		ifacet.setDisplayName(facet.getDisplayName());

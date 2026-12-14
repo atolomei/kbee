@@ -5,7 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.google.protobuf.Api;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.novamens.content.entity.Person;
 import com.novamens.content.form.EForm;
 import com.novamens.content.form.EFormData;
@@ -29,6 +30,7 @@ import kbee.api.model.IFieldData;
 import kbee.api.model.ApiFormData;
 import kbee.util.logging.Logger;
 
+@JsonInclude(Include.NON_NULL)
 public class IValueAdapter implements Adapter<DataSetMember, ApiValue> {
 	
 	private static Logger logger = Logger.getLogger(IValueAdapter.class.getName());
@@ -64,16 +66,19 @@ public class IValueAdapter implements Adapter<DataSetMember, ApiValue> {
 		value.setId(String.valueOf(member.getId()));
 		value.setState(member.getState().name());
 		value.setDisplayName(member.getDisplayName());
+		value.setValue(member.getDisplayName());
 		value.setSubline(getSubline(member));
-		value.setLastModifiedDate(member.getLastModifiedOffsetDateTime());
-		value.setDomain(member.getDomain().getName());
-		value.setDomainRef(new ApiProxy(String.valueOf(member.getDomain().getId()), 
-				member.getDomain().getName(), 
-				UriHelper.getUri(member.getDomain()), 
-				"domain"));
-		value.setDataSet(new ApiProxy(String.valueOf(member.getDataSet().getId()), member.getDataSet().getName(), UriHelper.getUri(member.getDataSet()), "dataset")); 
-		value.setLastModifiedUser(new ApiUserProxy(member.getLastModifiedUser()));
-		value.setExternalId(member.getExternalId());
+		if (!ApiViewMode.Minimal.equals(viewMode)) {
+			value.setLastModifiedDate(member.getLastModifiedOffsetDateTime());
+			value.setDomain(member.getDomain().getName());
+			value.setDomainRef(new ApiProxy(String.valueOf(member.getDomain().getId()), 
+					member.getDomain().getName(), 
+					UriHelper.getUri(member.getDomain()), 
+					"domain"));
+			value.setDataSet(new ApiProxy(String.valueOf(member.getDataSet().getId()), member.getDataSet().getName(), UriHelper.getUri(member.getDataSet()), "dataset")); 
+			value.setLastModifiedUser(new ApiUserProxy(member.getLastModifiedUser()));
+			value.setExternalId(member.getExternalId());
+		}
 		
 		if (member instanceof PersonMember) {
 			value.setFirstName(((PersonMember)member).getFirstName());
@@ -107,9 +112,11 @@ public class IValueAdapter implements Adapter<DataSetMember, ApiValue> {
 			if (attributevalues!=null && !attributevalues.isEmpty()) {
 				for (String attributevalue : attributevalues) {
 					ApiAttributeProxy iattribute = new ApiAttributeProxy();
-					iattribute.setHRef(UriHelper.getUri(template.getAttribute()));		
-					iattribute.setId(String.valueOf(template.getAttribute().getId()));
-					iattribute.setRel("attribute");
+					if (!ApiViewMode.Minimal.equals(viewMode)) {
+						iattribute.setHRef(UriHelper.getUri(template.getAttribute()));		
+						iattribute.setId(String.valueOf(template.getAttribute().getId()));
+						iattribute.setRel("attribute");
+					}
 					iattribute.setName(template.getAttribute().getName());
 					ApiValue ivalue = new ApiValue();
 					ivalue.setValue(attributevalue);
@@ -118,7 +125,9 @@ public class IValueAdapter implements Adapter<DataSetMember, ApiValue> {
 			}
 		}
 
-		value.setAttributes(values);
+		if (!values.isEmpty()) {
+			value.setAttributes(values);
+		}
 		
 		if (member.getDataSet().isHierachical()) {
 			value.setPath(getPath(member));

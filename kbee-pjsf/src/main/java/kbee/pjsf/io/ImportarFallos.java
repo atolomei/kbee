@@ -34,7 +34,6 @@ import com.novamens.content.service.ContentFactoryService;
 import com.novamens.kbee.content.base.KbeeContent;
 import com.novamens.kbee.content.command.AsyncCommand;
 import com.novamens.kbee.content.model.KbeeDataSetMember;
-import com.novamens.kbee.content.model.KbeeRelation;
 import com.novamens.kbee.content.script.KbeeClassificableScriptWrapper;
 import com.novamens.service.SecurityService;
 import com.novamens.service.ServiceLocator;
@@ -45,7 +44,6 @@ import kbee.api.service.ApiException;
 import kbee.pjsf.rag.DissentSummary;
 import kbee.pjsf.rag.DissentsResponse;
 import kbee.pjsf.rag.DocumentReferencesResponse;
-import kbee.pjsf.rag.DocumentVoicesResponse;
 import kbee.pjsf.rag.LegalReference;
 import kbee.pjsf.rag.RagClient;
 import kbee.pjsf.rag.VoiceNode;
@@ -53,7 +51,6 @@ import kbee.pjsf.rag.VoicePath;
 import kbee.util.PropertiesFactory;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import software.amazon.awssdk.services.iotanalytics.paginators.ListDatasetContentsIterable;
 
 
 public class ImportarFallos extends AsyncCommand {
@@ -66,6 +63,8 @@ public class ImportarFallos extends AsyncCommand {
 	private String logsPath;
 	private String references = null;
 	private String dissidence = null;
+	private String onlynew = null;
+	
 
     public ImportarFallos() {
 		setName("Importar Fallos PJSF");
@@ -79,6 +78,7 @@ public class ImportarFallos extends AsyncCommand {
 
 			references = (String)getParameter("references");
 			dissidence =  (String)getParameter("dissidence");
+			onlynew =  (String)getParameter("onlynew");
 			
     		logsPath = PropertiesFactory
 	 				.getInstance("kbee")
@@ -148,25 +148,27 @@ public class ImportarFallos extends AsyncCommand {
 
             for (TextFile parsedFile : parsedFiles) {
             	if ("sumario".equals(parsedFile.type())) {
-            		//if (sumarios.isEmpty()) {
-            			sumarios.add(parsedFile);
-            		//}
+           			sumarios.add(parsedFile);
             	}
             	else {
             		fallo = parsedFile;
             	}
             }
             
-    		KbeeContent kbfallo = processFallo(fallo);
+            
+    		KbeeContent kbfallo = fallo!=null 
+    			? processFallo(fallo)
+    			: null;
 
-    		if (kbfallo!=null) {
- 	            for (TextFile summario : sumarios) {
-	            	processSumario(kbfallo, summario);
-	            }
-	            if ("true".equals(dissidence)) {
-	            	processDisidencias(kbfallo, fallo);
-	            }
-    		}
+//    		if (kbfallo!=null) {
+// 	            for (TextFile summario : sumarios) {
+//	            	processSumario(kbfallo, summario);
+//	            }
+//
+// 	            if ("true".equals(dissidence)) {
+//	            	processDisidencias(kbfallo, fallo);
+//	            }
+//    		}
 
             logger.debug(
                     "Archivo {}: {} documentos generados",
@@ -230,9 +232,23 @@ public class ImportarFallos extends AsyncCommand {
     		transaction = beginTransaction();
 			com.novamens.hibernate.session.Session.setApi(true);
 			
+			
 	    	String id = file.id();
 	    	id = id.replace("fallo-", "");
-	    	KbeeContent content = getOrCreateFallo(id);
+			KbeeContent content  = null;
+			
+			if ("true".equals(onlynew)) {
+		    	content = getFallo(id);
+		    	if (content!=null) {
+		    		long end = System.currentTimeMillis();
+		    		double seconds = (end - start) / 1000.0;
+		    		System.out.printf("%s, (already exist) en %.3f segundos%n", file.id(), seconds);
+		   	   		transaction.rollback();
+		   	   		return null;
+		    	}
+			}
+			
+	    	content = getOrCreateFallo(id);
 	    	
     		List<String> updates = updateFallo(content, file);
     		
@@ -254,6 +270,7 @@ public class ImportarFallos extends AsyncCommand {
     		return content;
     	}
     	catch (Exception e) {
+    		e.printStackTrace();
 			getLogger().error(e);
     		transaction.rollback();
     		return null;
@@ -279,11 +296,11 @@ public class ImportarFallos extends AsyncCommand {
  			int d = 0;
  			for (DissentSummary disidencia : disidencias) {
  				KbeeContent kbsumario;
- 				if (d<actuales.size()-1) {
- 					kbsumario = (KbeeContent)createContent("sumario");
+ 				if (d<=actuales.size()-1) {
+ 					kbsumario = actuales.get(d);
  				}
  				else {
- 					kbsumario = actuales.get(d);
+ 					kbsumario = (KbeeContent)createContent("sumario");
  				}
  				updates.addAll(
  					updateDisdencia(
@@ -377,7 +394,9 @@ public class ImportarFallos extends AsyncCommand {
     	List<String> referenciasNormativas = new ArrayList<>();
 		if ("true".equals(references)) {
 			DocumentReferencesResponse references = getRefereces(file.text());
-	    	for (LegalReference reference : references.getJurisprudence()) {
+
+			
+			for (LegalReference reference : references.getJurisprudence()) {
 	    		String citation = reference.getCitation();
 	    	    citation = citation.trim();
 	    	    if (citation.length() >= 2
@@ -499,15 +518,15 @@ public class ImportarFallos extends AsyncCommand {
 			updates.add("tipo");
 		}
 		
-		String resumen = (String)get(fallo, "resumen");
-		
-		if (resumen==null) {
-			resumen = getResumen(file.text());
-	    	String html = textToHtml(resumen);
-			set(fallo, "resumen", html);
-			updates.add("resumen");
-
-		}
+//		String resumen = (String)get(fallo, "resumen");
+//		
+//		if (resumen==null) {
+//			resumen = getResumen(file.text());
+//	    	String html = textToHtml(resumen);
+//			set(fallo, "resumen", html);
+//			updates.add("resumen");
+//
+//		}
 		
 		return updates;
     }
@@ -628,8 +647,8 @@ public class ImportarFallos extends AsyncCommand {
 			updates.add("fecha");
 		}
 		
-		if (!equals(getList(fallo, "juez"), jueces)) {
-			set(fallo, "juez", jueces);
+		if (!equals(getList(kbsumario, "juez"), jueces)) {
+			set(kbsumario, "juez", jueces);
 			updates.add("jueces");
 		}
 		
@@ -862,8 +881,9 @@ public class ImportarFallos extends AsyncCommand {
 		DataSet dataset =  getDataSet("Juez");
 		List<String> nombres = summary.getJudges();
 		for (DataSetMember member :  getContentDao().getMembers(dataset, "strvalue")) {
-			String apellido = (String)get(member, "apellido");
-			if (nombres.contains(apellido)) {
+			String apellido = member.getDisplayName();
+			apellido = apellido.substring(apellido.lastIndexOf(",")+1);
+			if (apellido!=null && nombres.contains(apellido.toUpperCase().trim())) {
 				jueces.add((EntityMember)member);
 			}
 		}
@@ -873,9 +893,11 @@ public class ImportarFallos extends AsyncCommand {
     
 	private List<EntityMember> getJueces(List<String> names) {
 		List<EntityMember> jueces = new ArrayList<>();
+		if (names!=null) {
 		for (String name : names) {
 			EntityMember juez = getJuez(name);
 			jueces.add(juez);
+		}
 		}
 		return jueces;
 	}
@@ -933,6 +955,12 @@ public class ImportarFallos extends AsyncCommand {
 		return content;
      }
     
+    
+    private KbeeContent getFallo(String id) {
+		KbeeContent content = (KbeeContent)getContentDao().findContentByExternalId("pjsf", id);
+		return content;
+    }	
+
     
     private KbeeContent getOrCreateSumario(String id) {
 		KbeeContent content = (KbeeContent)getContentDao().findContentByExternalId("pjsf", id);

@@ -12,8 +12,8 @@ import com.novamens.indexer.query.Query;
 import com.novamens.indexer.query.ResultSet;
 import com.novamens.solr.indexer.query.SolrResultSet;
 
-import kbee.api.model.IFacet;
-import kbee.api.model.IMember;
+import kbee.api.model.ApiFacet;
+import kbee.api.model.ApiMember;
 import kbee.api.model.IResponse;
 
 public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, IResponse<T2>>{
@@ -75,19 +75,19 @@ public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, IResponse<T2
 		return iResultSet;
 	}
 	
-	private List<IFacet> getFacets(ResultSet resultSet) {
-		List<IFacet> facets = new ArrayList<IFacet>();
+	private List<ApiFacet> getFacets(ResultSet resultSet) {
+		List<ApiFacet> facets = new ArrayList<ApiFacet>();
  		for (Facet facet : getVisibleFacets(resultSet)) {
-			IFacet ifacet = new IFacet();
+			ApiFacet ifacet = new ApiFacet();
 			
 			ifacet.setId(String.valueOf(((FacetWrapper)facet).getFacet().getId()));
 			ifacet.setName(facet.getName());
 			ifacet.setDisplayName(facet.getDisplayName());
-			List<IMember> imembers = new ArrayList<IMember>();
+			List<ApiMember> imembers = new ArrayList<ApiMember>();
 			List<Member> members = resultSet.getMembers(facet, 200);
 			//if (members.size()>1) {
 				for (Member member : members) {
-					IMember imember = new IMember();
+					ApiMember imember = new ApiMember();
 					imember.setId(member.getPath());
 					imember.setPath(member.getPath());
 					imember.setDisplayName(member.getDisplayName());

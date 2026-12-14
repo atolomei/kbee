@@ -489,8 +489,8 @@ public class SolrIndex extends KbeeJavaIndex {
 			
 			if (text) {
 				query.set("defType", "edismax");
-				query.set("qf", "title^3.0 metainfo^2.0 text^1.0 portaltext^1.0");
-				query.set("mm", "1");	
+				query.set("qf", "title^3.0 metainfo^12.0 text^1.0 portaltext^1.0");
+				query.set("mm", "100%");	
 			}
 			else {
 				query.set("df", "metainfo");

@@ -86,10 +86,9 @@ public class ApiFile extends ApiClassificable {
     }
 
     public List<ICustomAttributeValue> getCustomAttributes() {
-        if (customAttributes == null) {
-            customAttributes = new ArrayList<>();
-        }
-
+//        if (customAttributes == null) {
+//            customAttributes = new ArrayList<>();
+//        }
         return customAttributes;
     }
 
@@ -110,9 +109,9 @@ public class ApiFile extends ApiClassificable {
     }
 
     public List<ICustomAttributeValue> getControlAttributes() {
-        if (controlAttributes == null) {
-            controlAttributes = new ArrayList<>();
-        }
+//        if (controlAttributes == null) {
+//            controlAttributes = new ArrayList<>();
+//        }
 
         return controlAttributes;
     }
@@ -134,9 +133,9 @@ public class ApiFile extends ApiClassificable {
     }
 
     public List<ApiResource> getResources() {
-        if (resources == null) {
-            resources = new ArrayList<>();
-        }
+//        if (resources == null) {
+//            resources = new ArrayList<>();
+//        }
 
         return resources;
     }
@@ -146,9 +145,9 @@ public class ApiFile extends ApiClassificable {
     }
 
     public List<ApiProxy> getRelationships() {
-        if (relationships == null) {
-            relationships = new ArrayList<>();
-        }
+//        if (relationships == null) {
+//            relationships = new ArrayList<>();
+//        }
 
         return relationships;
     }

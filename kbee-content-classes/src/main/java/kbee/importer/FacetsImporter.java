@@ -13,7 +13,7 @@ import com.novamens.indexer.service.Index;
 import com.novamens.kbee.content.multidimensional.KbeeFacetWrapper;
 import com.novamens.kbee.json.KbeeJson;
 
-import kbee.api.model.IFacet;
+import kbee.api.model.ApiFacet;
 import kbee.api.model.IKeyValue;
 import kbee.api.service.ApiService;
 
@@ -32,7 +32,7 @@ public class FacetsImporter extends Importer {
 	public void execute() throws ContentMgmtException  {
 		int i=0;
 		try {
-			for (IFacet remote : getRemoteFacets()) {
+			for (ApiFacet remote : getRemoteFacets()) {
 				if (remote.getId()!=null) {
 					KbeeFacetWrapper local = getLocal(KbeeFacetWrapper.class, remote);
 					if (local==null || local.getLastModifiedOffsetDateTime()==null || remote.getLastModifiedDate().isAfter(local.getLastModifiedOffsetDateTime()) || forceUpdate()) {
@@ -79,7 +79,7 @@ public class FacetsImporter extends Importer {
 		return result;
 	}
 	
-	private void syncFacet(IFacet remote, KbeeFacetWrapper local) throws ContentMgmtException {
+	private void syncFacet(ApiFacet remote, KbeeFacetWrapper local) throws ContentMgmtException {
 		local.setDisplayName(remote.getDisplayName());
 		KbeeJson visibility = new KbeeJson();
 		for (IKeyValue keyvalue : remote.getVisibility()) {
@@ -91,7 +91,7 @@ public class FacetsImporter extends Importer {
 		local.setLastModifiedUser(getUser());
 	}
 	
-	private KbeeFacetWrapper createFacet(IFacet remote) throws ContentCreationException {
+	private KbeeFacetWrapper createFacet(ApiFacet remote) throws ContentCreationException {
 		KbeeFacetWrapper wrapper = null;
 		Facet local = null;
 		for (Facet facet : getFacets()) {
@@ -116,7 +116,7 @@ public class FacetsImporter extends Importer {
 		return getSessionDomain().getService(JavaIndexerService.class).getIndex();
 	}
 	
-	private List<IFacet> getRemoteFacets() {
+	private List<ApiFacet> getRemoteFacets() {
 		return getServer().getFacets();
 	} 
 }

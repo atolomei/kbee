@@ -9,5 +9,10 @@
     <bean id="pjsf-fallos-import-command"
           class="kbee.pjsf.io.ImportarFallos"
           scope="prototype"/>
+          
+     <bean id="pjsf-jueces-update-command"
+          class="kbee.pjsf.io.JuecesUpdate"
+          scope="prototype"/>
+          
 
 </beans>
