@@ -3,7 +3,7 @@ package kbee.api.model;
 import java.io.Serializable;
 import java.util.List;
 
-public class IResponse<T> implements Serializable {
+public class ApiResponse<T> implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	private List<T> page;

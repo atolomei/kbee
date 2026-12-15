@@ -36,7 +36,7 @@ import kbee.api.model.IPageRequest;
 import kbee.api.model.IPerson;
 import kbee.api.model.ApiResource;
 import kbee.api.model.IResourceTag;
-import kbee.api.model.IResponse;
+import kbee.api.model.ApiResponse;
 import kbee.api.model.IResultSet;
 import kbee.api.model.IRole;
 import kbee.api.model.ISettings;
@@ -111,8 +111,8 @@ public class LocalApiServiceWrapper implements ApiService {
 	
 	public IResultSet<ApiValue> getValues(ApiDataSet dataSet) {
 		IResultSet<ApiValue> resultSet = new IResultSet<ApiValue>(new IPageRequest<ApiValue>() {
-			public IResponse<ApiValue> execute(long offset) {
-				IResponse<ApiValue> page = getController().getValues(dataSet.getDomain(), dataSet.getId(), 
+			public ApiResponse<ApiValue> execute(long offset) {
+				ApiResponse<ApiValue> page = getController().getValues(dataSet.getDomain(), dataSet.getId(), 
 						Optional.empty(), 
 						Optional.empty(), 
 						Optional.empty(), 
@@ -126,8 +126,8 @@ public class LocalApiServiceWrapper implements ApiService {
 	
 	public IResultSet<ApiProxy> getRoles() {
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() {
-			public IResponse<ApiProxy> execute(long offset) {
-				IResponse<ApiProxy> page = getController().getRoles(getDomain().getName(), Optional.of(offset), Optional.empty(), Optional.empty()).getBody();
+			public ApiResponse<ApiProxy> execute(long offset) {
+				ApiResponse<ApiProxy> page = getController().getRoles(getDomain().getName(), Optional.of(offset), Optional.empty(), Optional.empty()).getBody();
 				return page;
 			}
 		});
@@ -233,8 +233,8 @@ public class LocalApiServiceWrapper implements ApiService {
 	
 	public IResultSet<IEmailTemplate> getEmailTemplates() {
 		IResultSet<IEmailTemplate> resultSet = new IResultSet<IEmailTemplate>(new IPageRequest<IEmailTemplate>() {
-			public IResponse<IEmailTemplate> execute(long offset) {
-				IResponse<IEmailTemplate> page = getController().getEmailTemplates(getDomain().getName(), Optional.of(offset), Optional.empty()).getBody();
+			public ApiResponse<IEmailTemplate> execute(long offset) {
+				ApiResponse<IEmailTemplate> page = getController().getEmailTemplates(getDomain().getName(), Optional.of(offset), Optional.empty()).getBody();
 				return page;
 			}
 		});
@@ -243,8 +243,8 @@ public class LocalApiServiceWrapper implements ApiService {
 	
 	public IResultSet<ApiProxy> getGroups() {
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() {
-			public IResponse<ApiProxy> execute(long offset) {
-				IResponse<ApiProxy> page = getController().getGroups(getDomain().getName(), Optional.empty(), Optional.of(offset), Optional.empty()).getBody();
+			public ApiResponse<ApiProxy> execute(long offset) {
+				ApiResponse<ApiProxy> page = getController().getGroups(getDomain().getName(), Optional.empty(), Optional.of(offset), Optional.empty()).getBody();
 				return page;
 			}
 		});

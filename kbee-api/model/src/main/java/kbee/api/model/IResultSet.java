@@ -8,7 +8,7 @@ public class IResultSet<T> implements Serializable {
 	
 	private long index = 0;
 	
-	private IResponse<T> response;
+	private ApiResponse<T> response;
 	private IPageRequest<T> pageRequest;
 	
 	public IResultSet(IPageRequest<T> pageRequest) {

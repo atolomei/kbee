@@ -14,9 +14,9 @@ import com.novamens.solr.indexer.query.SolrResultSet;
 
 import kbee.api.model.ApiFacet;
 import kbee.api.model.ApiMember;
-import kbee.api.model.IResponse;
+import kbee.api.model.ApiResponse;
 
-public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, IResponse<T2>>{
+public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, ApiResponse<T2>>{
 	
 	private Adapter<T1, T2> adapter;
 	private int pageSize;
@@ -47,7 +47,7 @@ public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, IResponse<T2
 	}
 	
 	@SuppressWarnings("unchecked")
-	public IResponse<T2> adapt(ResultSet resultSet) {
+	public ApiResponse<T2> adapt(ResultSet resultSet) {
 		List<T2> page = new ArrayList<T2>();
 		int i = 0;
 		while (resultSet.hasNext() && i<pageSize) {
@@ -63,7 +63,7 @@ public class ResultSetAdapter<T1, T2> implements Adapter<ResultSet, IResponse<T2
 				// System.out.println("null");
 			}
 		}
-		IResponse<T2> iResultSet = new IResponse<T2>();  
+		ApiResponse<T2> iResultSet = new ApiResponse<T2>();  
 		iResultSet.setPage(page);
 		iResultSet.setPageSize(pageSize);
 		iResultSet.setSize(resultSet.size());

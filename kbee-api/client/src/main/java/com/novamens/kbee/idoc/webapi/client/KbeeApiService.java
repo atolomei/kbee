@@ -56,7 +56,7 @@ import kbee.api.model.IPageRequest;
 import kbee.api.model.IPerson;
 import kbee.api.model.ApiResource;
 import kbee.api.model.IResourceTag;
-import kbee.api.model.IResponse;
+import kbee.api.model.ApiResponse;
 import kbee.api.model.IResultSet;
 import kbee.api.model.IRole;
 import kbee.api.model.ISettings;
@@ -238,9 +238,9 @@ public class KbeeApiService implements ApiService {
 		final String datasetId = dataSet.getId();
 		final String url = getUrl()+"/"+getDomain()+"/datasets/"+datasetId+"/values";
 		IResultSet<ApiValue> resultSet = new IResultSet<ApiValue>(new IPageRequest<ApiValue>() {
-			public IResponse<ApiValue> execute(long offset) {
+			public ApiResponse<ApiValue> execute(long offset) {
 				String pageurl = url + "?offset=" + String.valueOf(offset); 
-				IResponse<ApiValue> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiValue>>() {} );
+				ApiResponse<ApiValue> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiValue>>() {} );
 				return page;
 			}
 		});
@@ -254,9 +254,9 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiProxy> getUsers() {
 		final String url = getUrl()+"/"+getDomain()+"/users";
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() {
-			public IResponse<ApiProxy> execute(long offset) {
+			public ApiResponse<ApiProxy> execute(long offset) {
 				String pageurl = url + "?offset=" + String.valueOf(offset); 
-				IResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiProxy>>() {} );
+				ApiResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiProxy>>() {} );
 				return page;
 			}
 		});
@@ -279,9 +279,9 @@ public class KbeeApiService implements ApiService {
 		final String url = getUrl()+"/"+getDomain()+"/roles";
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() { 
 			
-			public IResponse<ApiProxy> execute(long offset) {
+			public ApiResponse<ApiProxy> execute(long offset) {
 				String pageurl = url + "?offset=" + String. valueOf(offset); 
-				IResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiProxy>>() {} );
+				ApiResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiProxy>>() {} );
 				return page;
 			}
 		});
@@ -291,9 +291,9 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<IEmailTemplate> getEmailTemplates() {
 		final String url = getUrl()+"/"+getDomain()+"/emailtemplates";
 		IResultSet<IEmailTemplate> resultSet = new IResultSet<IEmailTemplate>(new IPageRequest<IEmailTemplate>() {
-			public IResponse<IEmailTemplate> execute(long offset) {
+			public ApiResponse<IEmailTemplate> execute(long offset) {
 				String pageurl = url + "?offset=" + String. valueOf(offset); 
-				IResponse<IEmailTemplate> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<IEmailTemplate>>() {} );
+				ApiResponse<IEmailTemplate> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<IEmailTemplate>>() {} );
 				return page;
 			}
 		});
@@ -323,9 +323,9 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiProxy> getGroups() {
 		final String url = getUrl()+"/"+getDomain()+"/groups";
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() {
-			public IResponse<ApiProxy> execute(long offset) {
+			public ApiResponse<ApiProxy> execute(long offset) {
 				String pageurl = url + "?offset=" + String.valueOf(offset); 
-				IResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiProxy>>() {} );
+				ApiResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiProxy>>() {} );
 				return page;
 			}
 		});
@@ -339,9 +339,9 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiProxy> getRules() {
 		final String url = getUrl()+"/"+getDomain()+"/security/rules";
 		IResultSet<ApiProxy> resultSet = new IResultSet<ApiProxy>(new IPageRequest<ApiProxy>() {
-			public IResponse<ApiProxy> execute(long offset) {
+			public ApiResponse<ApiProxy> execute(long offset) {
 				String pageurl = url + "?offset=" + String.valueOf(offset); 
-				IResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiProxy>>() {} );
+				ApiResponse<ApiProxy> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiProxy>>() {} );
 				return page;
 			}
 		});
@@ -425,11 +425,11 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiFile> select(String criteria, String domain, int pageSize, boolean allstates, boolean crc) {
 		final String url = getUrl()+"/file/"+domain+"/select?s="+criteria+(allstates?"&allstates=true":"")+(crc?"&crc=true":"");
 		IResultSet<ApiFile> resultSet = new IResultSet<ApiFile>(new IPageRequest<ApiFile>() {
-			public IResponse<ApiFile> execute(long offset) {
+			public ApiResponse<ApiFile> execute(long offset) {
 				if (offset==0) offset = 1;
 				String pageurl = url + "&offset=" + String.valueOf(offset); 
 				pageurl += "&pageSize=" + String.valueOf(pageSize); 
-				IResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiFile>>() {} );
+				ApiResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiFile>>() {} );
 				return page;
 			}
 		});
@@ -440,11 +440,11 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiFile> select2(String criteria, String domain, int pageSize, boolean allstates, boolean crc) {
 		final String url = getUrl()+"/select?s="+criteria+(allstates?"&allstates=true":"")+(crc?"&crc=true":"");
 		IResultSet<ApiFile> resultSet = new IResultSet<ApiFile>(new IPageRequest<ApiFile>() {
-			public IResponse<ApiFile> execute(long offset) {
+			public ApiResponse<ApiFile> execute(long offset) {
 				if (offset==0) offset = 1;
 				String pageurl = url + "&offset=" + String.valueOf(offset); 
 				pageurl += "&pageSize=" + String.valueOf(pageSize); 
-				IResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiFile>>() {} );
+				ApiResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiFile>>() {} );
 				return page;
 			}
 		});
@@ -455,9 +455,9 @@ public class KbeeApiService implements ApiService {
 	public IResultSet<ApiFile> selectTask(String criteria) {
 		final String url = getUrl()+"/selecttask?s="+criteria;
 		IResultSet<ApiFile> resultSet = new IResultSet<ApiFile>(new IPageRequest<ApiFile>() {
-			public IResponse<ApiFile> execute(long offset) {
+			public ApiResponse<ApiFile> execute(long offset) {
 				String pageurl = url + "&offset=" + String.valueOf(offset); 
-				IResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<IResponse<ApiFile>>() {} );
+				ApiResponse<ApiFile> page = exchange(pageurl, HttpMethod.GET, new HttpEntity<String>(getHeaders()),  new ParameterizedTypeReference<ApiResponse<ApiFile>>() {} );
 				return page;
 			}
 		});

@@ -17,9 +17,9 @@ import kbee.api.model.ApiSearchResult;
 import kbee.api.model.ApiViewMode;
 import kbee.api.model.ApiFacet;
 import kbee.api.model.ApiMember;
-import kbee.api.model.IResponse;
+import kbee.api.model.ApiResponse;
 
-public class SearchResultAdapter implements Adapter<ResultSet, IResponse<ApiSearchResult>>{
+public class SearchResultAdapter implements Adapter<ResultSet, ApiResponse<ApiSearchResult>>{
 	
 	private Adapter<SearchResult, ApiSearchResult> adapter;
 	private int pageSize;
@@ -44,7 +44,7 @@ public class SearchResultAdapter implements Adapter<ResultSet, IResponse<ApiSear
 		return adapter;
 	}
 	
-	public IResponse<ApiSearchResult> adapt(ResultSet resultSet) {
+	public ApiResponse<ApiSearchResult> adapt(ResultSet resultSet) {
 		List<ApiSearchResult> page = new ArrayList<>();
 		int i = 0;
 		while (resultSet.hasNext() && i<pageSize) {
@@ -57,7 +57,7 @@ public class SearchResultAdapter implements Adapter<ResultSet, IResponse<ApiSear
 				}
 			}
 		}
-		IResponse<ApiSearchResult> iResultSet = new IResponse<>();  
+		ApiResponse<ApiSearchResult> iResultSet = new ApiResponse<>();  
 		iResultSet.setPage(page);
 		iResultSet.setPageSize(pageSize);
 		iResultSet.setSize(resultSet.size());

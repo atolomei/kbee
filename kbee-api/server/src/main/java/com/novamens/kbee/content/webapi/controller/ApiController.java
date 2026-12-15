@@ -44,7 +44,6 @@ import kbee.api.model.ILauncher;
 import kbee.api.model.ILauncherGroup;
 import kbee.api.model.ILibrary;
 import kbee.api.model.ILogEvent;
-import kbee.api.model.ApiLoginResponse;
 import kbee.api.model.IModelAttribute;
 import kbee.api.model.INode;
 import kbee.api.model.INote;
@@ -54,7 +53,7 @@ import kbee.api.model.IPendingTaskProxy;
 import kbee.api.model.IPerson;
 import kbee.api.model.ApiResource;
 import kbee.api.model.IResourceTag;
-import kbee.api.model.IResponse;
+import kbee.api.model.ApiResponse;
 import kbee.api.model.IRole;
 import kbee.api.model.ISecurityRule;
 import kbee.api.model.ISettings;
@@ -113,7 +112,6 @@ import com.novamens.content.service.DomainService;
 import com.novamens.content.service.PersonService;
 import com.novamens.content.tree.TreeNode;
 import com.novamens.content.user.UserDevice;
-import com.novamens.content.user.UserProfile;
 import com.novamens.content.user.UserService;
 import com.novamens.content.user.UserSignature;
 import com.novamens.dom.Domain;
@@ -240,9 +238,9 @@ public class ApiController {
             value = "List Classifiers",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/classifiers", method = RequestMethod.GET)
     public ResponseEntity<List<ApiClassifier>> getClassifiers(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
@@ -264,9 +262,9 @@ public class ApiController {
             value = "Find a Classifier",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Classifier not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Classifier not found")})
     @RequestMapping(value = "{domain}/classifiers/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiClassifier> getClassifier(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -285,9 +283,9 @@ public class ApiController {
             value = "List Attributes",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/attributes", method = RequestMethod.GET)
     public ResponseEntity<List<IModelAttribute>> getAttributes(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
@@ -311,9 +309,9 @@ public class ApiController {
             value = "Find a Attribute",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1235 - Attribute not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1235 - Attribute not found")})
     @RequestMapping(value = "{domain}/attributes/{id}", method = RequestMethod.GET)
     public ResponseEntity<IModelAttribute> getAttribute(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -333,9 +331,9 @@ public class ApiController {
             value = "List Datasets",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/datasets", method = RequestMethod.GET)
     public ResponseEntity<List<ApiDataSet>> getDataSets(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
@@ -351,9 +349,9 @@ public class ApiController {
             value = "Find a Dataset",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found")})
     @RequestMapping(value = "{domain}/datasets/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiDataSet> getDataSet(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -377,9 +375,9 @@ public class ApiController {
             value = "List Resource Tags",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/resourcetags", method = RequestMethod.GET)
     public ResponseEntity<List<IResourceTag>> getResourceTags(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
@@ -395,9 +393,9 @@ public class ApiController {
             value = "Find a Resource Tag",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Tag not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Tag not found")})
     @RequestMapping(value = "{domain}/resourcetags/{id}", method = RequestMethod.GET)
     public ResponseEntity<IResourceTag> getResourceTag(
             @ApiParam(value = "Domain Name", required = true) @PathVariable("domain") String domainname,
@@ -416,9 +414,9 @@ public class ApiController {
             value = "List Launchers",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/launchers", method = RequestMethod.GET)
     public ResponseEntity<List<ILauncher>> getLaunchers(
     		@ApiParam(value = "Domain Name", required = true) @PathVariable("domain") String domainname,
@@ -444,9 +442,9 @@ public class ApiController {
             value = "List Launchers Groups",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/launchergroups", method = RequestMethod.GET)
     public ResponseEntity<List<ILauncherGroup>> getLauncherGroups(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
@@ -462,9 +460,9 @@ public class ApiController {
             value = "Find a Resource Tag",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Group not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1230 - Group not found")})
     @RequestMapping(value = "{domain}/launchergroups/{id}", method = RequestMethod.GET)
     public ResponseEntity<ILauncherGroup> getLauncherGroup(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -482,9 +480,9 @@ public class ApiController {
             value = "List Libraries",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/libraries", method = RequestMethod.GET)
     public ResponseEntity<List<ILibrary>> getLibraries(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
@@ -500,9 +498,9 @@ public class ApiController {
             value = "List Facets",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found ")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found ")})
     @RequestMapping(value = "{domain}/facets", method = RequestMethod.GET)
     public ResponseEntity<List<ApiFacet>> getFacets(@ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
         ServiceLocator.getService(SystemMetricsService.class).getMeterAPIGet().mark();
@@ -518,9 +516,9 @@ public class ApiController {
             value = "List Content Templates",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
     @RequestMapping(value = "{domain}/templates", method = RequestMethod.GET)
     public ResponseEntity<List<ITemplate>> getTemplates(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname
@@ -540,9 +538,9 @@ public class ApiController {
             value = "Find a Content Template",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1250 - Class not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1250 - Class not found")})
     @RequestMapping(value = "{domain}/templates/{id}", method = RequestMethod.GET)
     public ResponseEntity<ITemplate> getTemplate(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -560,9 +558,9 @@ public class ApiController {
             value = "Find a EForm",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1245 - Form not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1245 - Form not found")})
     @RequestMapping(value = "{domain}/forms/{id}", method = RequestMethod.GET)
     public ResponseEntity<IForm> getForm(
             @ApiParam(value = "Form id", required = true) @PathVariable Long id) {
@@ -578,9 +576,9 @@ public class ApiController {
             value = "List Procedures",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
     @RequestMapping(value = "{domain}/procedures", method = RequestMethod.GET)
     public ResponseEntity<List<ApiProxy>> getProcedures(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname
@@ -598,9 +596,9 @@ public class ApiController {
             value = "Find Procedure",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
     @RequestMapping(value = "{domain}/procedures/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiProcedure> getProcedure(
             @ApiParam(value = "Procedure id", required = true) @PathVariable Long id) {
@@ -616,9 +614,9 @@ public class ApiController {
            value = "Get Settings",
            authorizations = {@Authorization(value = "basicAuth")})
    @ApiResponses(value = {
-           @ApiResponse(code = 200, message = "Ok"),
-           @ApiResponse(code = 403, message = "1010 - Access denied"),
-           @ApiResponse(code = 404, message = "1200 - Domain not found")})
+           @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+           @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+           @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
    @RequestMapping(value = "{domain}/settings", method = RequestMethod.GET)
    public ResponseEntity<ISettings> getSettings(
            @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname) {
@@ -635,11 +633,11 @@ public class ApiController {
            value = "List Email Templates",
            authorizations = {@Authorization(value = "basicAuth")})
    @ApiResponses(value = {
-           @ApiResponse(code = 200, message = "Ok"),
-           @ApiResponse(code = 403, message = "1010 - Access denied"),
-           @ApiResponse(code = 404, message = "1200 - Domain not found")})
+           @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+           @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+           @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
    @RequestMapping(value = "{domain}/emailtemplates", method = RequestMethod.GET)
-   public ResponseEntity<IResponse<IEmailTemplate>> getEmailTemplates(
+   public ResponseEntity<ApiResponse<IEmailTemplate>> getEmailTemplates(
            @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
            @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
            @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize) {
@@ -661,13 +659,13 @@ public class ApiController {
                pageSizeValue = pageSize.get();
            }
 
-           IResponse<IEmailTemplate> iResultSet = (new ResultSetAdapter<EmailTemplate, IEmailTemplate>(new IEmailTemplateAdapter(), pageSizeValue)).adapt(resultSet);
+           ApiResponse<IEmailTemplate> iResultSet = (new ResultSetAdapter<EmailTemplate, IEmailTemplate>(new IEmailTemplateAdapter(), pageSizeValue)).adapt(resultSet);
 
            if (offset.isPresent()) {
                iResultSet.setOffset(offset.get());
            }
 
-           return new ResponseEntity<IResponse<IEmailTemplate>>(iResultSet, HttpStatus.OK);
+           return new ResponseEntity<ApiResponse<IEmailTemplate>>(iResultSet, HttpStatus.OK);
        } 
        finally {
            if (resultSet != null)
@@ -682,9 +680,9 @@ public class ApiController {
            value = "Find Email Template",
            authorizations = {@Authorization(value = "basicAuth")})
    @ApiResponses(value = {
-           @ApiResponse(code = 200, message = "Ok"),
-           @ApiResponse(code = 403, message = "1010 - Access denied"),
-           @ApiResponse(code = 404, message = "1200 - Domain not found")})
+           @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+           @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+           @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
    @RequestMapping(value = "{domain}/emailtemplates/{language}/{key}", method = RequestMethod.GET)
    public ResponseEntity<IEmailTemplate> getEmailTemplate(
            @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
@@ -704,11 +702,11 @@ public class ApiController {
             value = "List Dataset values",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1100 - Not Data")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1100 - Not Data")})
     @RequestMapping(value = "{domain}/datasets/{dataset}/values", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiValue>> getValues(
+    public ResponseEntity<ApiResponse<ApiValue>> getValues(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
             @ApiParam(value = "Dataset id or name", required = true) @PathVariable("dataset") String datasetId,
             @ApiParam(value = "Iql criteria", required = false) @RequestParam("s") Optional<String> criteria,
@@ -762,13 +760,13 @@ public class ApiController {
             }
             
 
-            IResponse<ApiValue> iResultSet = (new ResultSetAdapter<DataSetMember, ApiValue>(getDomain(), null, new IValueAdapter(), pageSizeValue, facetsValue)).adapt(resultSet);
+            ApiResponse<ApiValue> iResultSet = (new ResultSetAdapter<DataSetMember, ApiValue>(getDomain(), null, new IValueAdapter(), pageSizeValue, facetsValue)).adapt(resultSet);
 
             if (offset.isPresent()) {
                 iResultSet.setOffset(offset.get());
             }
 
-            return new ResponseEntity<IResponse<ApiValue>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiValue>>(iResultSet, HttpStatus.OK);
         } finally {
             if (resultSet != null)
                 resultSet.close();
@@ -782,9 +780,9 @@ public class ApiController {
             value = "Get dataset value",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1100 - Not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1100 - Not found")})
     @RequestMapping(value = "/{domain}/datasets/{dataset}/values/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiValue> getValue(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -810,9 +808,9 @@ public class ApiController {
             value = "Get dataset value",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1240 - Value not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1240 - Value not found")})
     @RequestMapping(value = "/{domain}/datasets/{dataset}/externalvalues/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiValue> getExternalValue(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -838,10 +836,10 @@ public class ApiController {
             value = "Update dataset value",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1240 - Value not found"),
-            @ApiResponse(code = 412, message = "1450 - Value already exist\n1400 - Attribute not found. Provided attribute not found in dataset\n1240 - Provided attribute value not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1220 - Dataset not found\n1240 - Value not found"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1450 - Value already exist\n1400 - Attribute not found. Provided attribute not found in dataset\n1240 - Provided attribute value not found"),
     })
     @RequestMapping(value = "/{domain}/datasets/{dataset}/values/{id}", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateValue(
@@ -892,9 +890,9 @@ public class ApiController {
         	authorizations = {@Authorization(value = "basicAuth"), 
         	@Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-    	@ApiResponse(code = 200, message = "Ok"),
-    	@ApiResponse(code = 403, message = "1010 - Access denied"),
-        @ApiResponse(code = 404, message = "1200 - Domain not found\n"
+    	@io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+    	@io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+        @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n"
             + "1220 - Dataset not found\n"
             + "1240 - Value not found")})
     @RequestMapping(value = "/{domain}/datasets/{dataset}/roots", method = RequestMethod.GET)
@@ -918,9 +916,9 @@ public class ApiController {
         	authorizations = {@Authorization(value = "basicAuth"), 
         	@Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n"
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n"
             	+ "1220 - Dataset not found\n"
             	+ "1240 - Value not found")})
     @RequestMapping(
@@ -950,9 +948,9 @@ public class ApiController {
             value = "Get Person",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1240 - Value not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1240 - Value not found")})
     @RequestMapping(value = "/{domain}/persons/{id}", method = RequestMethod.GET)
     public ResponseEntity<IPerson> getPerson(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -979,9 +977,9 @@ public class ApiController {
             value = "Get User full record",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found \n1275 - User not found \n1240 - Value not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found \n1275 - User not found \n1240 - Value not found")})
     @RequestMapping(value = "{domain}/users/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiUser> getUser(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -1007,9 +1005,9 @@ public class ApiController {
             value = "Get User full record",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1275 - User not found \n1240 - Value not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1275 - User not found \n1240 - Value not found")})
     @RequestMapping(value = "/users/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiUser> getUser(
             @ApiParam(value = "User id", required = true) @PathVariable Long id,
@@ -1058,11 +1056,11 @@ public class ApiController {
             value = "Update User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 302, message = "1000 - Not modified"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found\n1240 - Provided attribute value not found"),
-            @ApiResponse(code = 412, message = "1480 - User already exist\n1290 - Role not found\n1490 - Invalid name\n1400 -Attribute not found. Provided attribute not found in dataset"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 302, message = "1000 - Not modified"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found\n1240 - Provided attribute value not found"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1480 - User already exist\n1290 - Role not found\n1490 - Invalid name\n1400 -Attribute not found. Provided attribute not found in dataset"),
     })
     @RequestMapping(value = "/{domain}/users/{id}", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateUser(
@@ -1118,9 +1116,9 @@ public class ApiController {
             value = "Enable User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
     })
     @RequestMapping(value = "/{domain}/users/{id}/enable", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> enableUser(
@@ -1170,9 +1168,9 @@ public class ApiController {
             value = "Disable User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
     })
     @RequestMapping(value = "/{domain}/users/{id}/disable", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> disableUser(
@@ -1222,9 +1220,9 @@ public class ApiController {
             value = "Delete User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
     })
     @RequestMapping(value = "/{domain}/users/{id}", method = RequestMethod.DELETE)
     public ResponseEntity<ITransaction> deleteUser(
@@ -1272,10 +1270,10 @@ public class ApiController {
             value = "Delete User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 302, message = "1000 - Not modified"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 302, message = "1000 - Not modified"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - User not found"),
     })
     @RequestMapping(value = "/{domain}/users/external/{id}", method = RequestMethod.DELETE)
     public ResponseEntity<ITransaction> deleteExternalUser(
@@ -1326,9 +1324,9 @@ public class ApiController {
     	authorizations = {@Authorization(value = "basicAuth"), 
     	@Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-    	@ApiResponse(code = 200, message = "Ok"),
-    	@ApiResponse(code = 403, message = "1010 - Access denied"),
-    	@ApiResponse(code = 404, message = "1275 - User not found")})
+    	@io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+    	@io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+    	@io.swagger.annotations.ApiResponse(code = 404, message = "1275 - User not found")})
     @RequestMapping(value = "/{domain}/user/data", method = RequestMethod.GET)
     public ResponseEntity<IUserDashboard> getUserData(
     	@ApiParam(value = "Domain name", required = true) 
@@ -1348,11 +1346,11 @@ public class ApiController {
             value = "Get User Activities",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/user/activities", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<IActivityProxy>> getUserActivities(
+    public ResponseEntity<ApiResponse<IActivityProxy>> getUserActivities(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domain,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize,
@@ -1398,7 +1396,7 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<IActivityProxy> iResultSet = (new ResultSetAdapter<Content, IActivityProxy>(
+            ApiResponse<IActivityProxy> iResultSet = (new ResultSetAdapter<Content, IActivityProxy>(
             		((KbeeUser)user).getDomain(),
             		"workspace",
             		new IActivityProxyAdapter(), 
@@ -1406,7 +1404,7 @@ public class ApiController {
             		facetsValue)).adapt(resultSet);
 
             
-            return new ResponseEntity<IResponse<IActivityProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<IActivityProxy>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1423,11 +1421,11 @@ public class ApiController {
             authorizations = {@Authorization(value = "basicAuth"), 
             		@Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/monitor/proxies", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<IActivityProxy>> getMonitorProxies(
+    public ResponseEntity<ApiResponse<IActivityProxy>> getMonitorProxies(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domain,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize,
@@ -1473,7 +1471,7 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<IActivityProxy> iResultSet = (new ResultSetAdapter<Content, IActivityProxy>(
+            ApiResponse<IActivityProxy> iResultSet = (new ResultSetAdapter<Content, IActivityProxy>(
             		((KbeeUser)user).getDomain(),
             		"monitor",
             		new IActivityProxyAdapter(), 
@@ -1481,7 +1479,7 @@ public class ApiController {
             		facetsValue)).adapt(resultSet);
 
             
-            return new ResponseEntity<IResponse<IActivityProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<IActivityProxy>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1498,13 +1496,13 @@ public class ApiController {
     		@Authorization(value = "basicAuth"), 
             @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-    	@ApiResponse(code = 200, message = "Ok"),
-    	@ApiResponse(code = 404, message = 
+    	@io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+    	@io.swagger.annotations.ApiResponse(code = 404, message = 
     		"1200 - Domain not found\n" + 
     		"1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/monitor/activities", method = RequestMethod.POST)
-    public ResponseEntity<IResponse<ApiActivity>> getMonitorActivities(
+    public ResponseEntity<ApiResponse<ApiActivity>> getMonitorActivities(
             @ApiParam(value = "Domain", required = true) 
             	@PathVariable("domain") String domain,
             @RequestBody ApiSearch search,
@@ -1528,7 +1526,7 @@ public class ApiController {
 
             int pageSizeValue = 25;
             
-            IResponse<ApiActivity> iResultSet = (new ResultSetAdapter<Content, ApiActivity>(
+            ApiResponse<ApiActivity> iResultSet = (new ResultSetAdapter<Content, ApiActivity>(
             		((KbeeUser)user).getDomain(),
             		"monitor",
             		new ApiContentActivityAdapter(), 
@@ -1536,7 +1534,7 @@ public class ApiController {
             		facetsValue)).adapt(resultSet);
 
             
-            return new ResponseEntity<IResponse<ApiActivity>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiActivity>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1551,11 +1549,11 @@ public class ApiController {
             value = "Get WorkItems",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/pendingtasks", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<IPendingTaskProxy>> getWorkItems(
+    public ResponseEntity<ApiResponse<IPendingTaskProxy>> getWorkItems(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domain,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize,
@@ -1601,7 +1599,7 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<IPendingTaskProxy> iResultSet = (new ResultSetAdapter<Content, IPendingTaskProxy>(
+            ApiResponse<IPendingTaskProxy> iResultSet = (new ResultSetAdapter<Content, IPendingTaskProxy>(
             		((KbeeUser)user).getDomain(),
             		"pendings",
             		new IPendingTaskProxyAdapter(), 
@@ -1609,7 +1607,7 @@ public class ApiController {
             		facetsValue)).adapt(resultSet);
 
             
-            return new ResponseEntity<IResponse<IPendingTaskProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<IPendingTaskProxy>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1625,11 +1623,11 @@ public class ApiController {
             value = "Get Files",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/files", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiFile>> getFiles(
+    public ResponseEntity<ApiResponse<ApiFile>> getFiles(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domain,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize,
@@ -1681,7 +1679,7 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<ApiFile> iResultSet = (new ResultSetAdapter<KbeeIDoc, ApiFile>(
+            ApiResponse<ApiFile> iResultSet = (new ResultSetAdapter<KbeeIDoc, ApiFile>(
             		((KbeeUser)user).getDomain(),
             		library!=null ? library.getKey() : "all",
             		new IDocAdapter(false), 
@@ -1689,7 +1687,7 @@ public class ApiController {
             		facetsValue)).adapt(resultSet);
 
             
-            return new ResponseEntity<IResponse<ApiFile>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiFile>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1707,13 +1705,13 @@ public class ApiController {
     	authorizations = {@Authorization(value = "basicAuth"), 
             @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = 
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = 
             	"1200 - Domain not found\n"+  
             	"1275 - Device not found"),
     })
     @RequestMapping(value = "/{domain}/files", method = RequestMethod.POST)
-    public ResponseEntity<IResponse<ApiSearchResult>> searchFiles(
+    public ResponseEntity<ApiResponse<ApiSearchResult>> searchFiles(
         @PathVariable("domain") String domain,
         @RequestBody ApiSearch search,
         @RequestHeader(value="Device", required=false) String deviceId) { 
@@ -1742,14 +1740,14 @@ public class ApiController {
            	if (offset==0) offset=1;
             resultSet.absolute(offset);
  
-            IResponse<ApiSearchResult> iResultSet = (new SearchResultAdapter(
+            ApiResponse<ApiSearchResult> iResultSet = (new SearchResultAdapter(
             		((KbeeUser)getUser()).getDomain(),
             		library!=null ? library.getKey() : "all",
             		new SingleResultAdapter(), 
             		search.getPageSize(), 
             		search.getFacets())).adapt(resultSet);
             
-            return new ResponseEntity<IResponse<ApiSearchResult>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiSearchResult>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -1793,12 +1791,12 @@ public class ApiController {
            value = "Get Folder",
            authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
    @ApiResponses(value = {
-           @ApiResponse(code = 200, message = "Ok"),
-           @ApiResponse(code = 404, message = "1200 - Domain not found\n"
+           @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+           @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n"
            		+ "1275 - Device not found"),
    })
    @RequestMapping(value = "/{domain}/{site}/folder/{dataset}", method = RequestMethod.POST)
-   public ResponseEntity<IResponse<ApiObject>> getFolder(
+   public ResponseEntity<ApiResponse<ApiObject>> getFolder(
 		   @PathVariable("domain") String domain,
 		   @PathVariable("site") String sitename,
 		   @PathVariable("dataset") String datasetname,
@@ -1830,14 +1828,14 @@ public class ApiController {
           	if (offset==0) offset=1;
           	resultSet.absolute(offset);
 
-            IResponse<ApiObject> iResultSet = (new ResultSetAdapter<Classificable, ApiObject>(
+            ApiResponse<ApiObject> iResultSet = (new ResultSetAdapter<Classificable, ApiObject>(
             		getDomain(),
             		"all",
             		new IFolderAdapter(search.getNode()), 
             		search.getPageSize(), 
             		search.getFacets())).adapt(resultSet);
            
-           return new ResponseEntity<IResponse<ApiObject>>(iResultSet, HttpStatus.OK);
+           return new ResponseEntity<ApiResponse<ApiObject>>(iResultSet, HttpStatus.OK);
        } 
        finally {
            ServiceLocator.getService(TrafficControlService.class).release(pass);
@@ -2330,8 +2328,8 @@ public class ApiController {
             value = "Get Token",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied\n2600 - Device not registered")
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied\n2600 - Device not registered")
     })
     @RequestMapping(value = "/{domain}/security/token", method = RequestMethod.GET)
     public ResponseEntity<ApiToken> getToken(
@@ -2372,9 +2370,9 @@ public class ApiController {
             value = "Resend Token",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied\n2600 - Device not registered"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Activity not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied\n2600 - Device not registered"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1275 - Activity not found"),
     })
     @RequestMapping(value = "/{domain}/user/activities/{id}/resendtoken", method = RequestMethod.POST)
     public ResponseEntity<ApiActivity> resendToken(
@@ -2430,9 +2428,9 @@ public class ApiController {
             value = "Add Device",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found"),
     })
     	
     @RequestMapping(value = "/{domain}/security/device", method = RequestMethod.POST)
@@ -2463,8 +2461,8 @@ public class ApiController {
             value = "Update Signature",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied")
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied")
     })
     @RequestMapping(value = "/{domain}/security/signature", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateSignature(
@@ -2497,9 +2495,9 @@ public class ApiController {
             value = "Get Signatures",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found"),
     })
     	
     @RequestMapping(value = "/{domain}/security/signatures", method = RequestMethod.GET)
@@ -2539,8 +2537,8 @@ public class ApiController {
             value = "Get Session User",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found")})
     @RequestMapping(value = "{domain}/security/user", method = RequestMethod.GET)
     public ResponseEntity<ApiUser> getSessionUser(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain) {
@@ -2629,9 +2627,9 @@ public class ApiController {
             value = "Get Devices",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found"),
     })
     	
     @RequestMapping(value = "/{domain}/security/devices", method = RequestMethod.GET)
@@ -2652,12 +2650,12 @@ public class ApiController {
             value = "List Groups",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
     })
     @RequestMapping(value = "/{domain}/groups", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiProxy>> getGroups(
+    public ResponseEntity<ApiResponse<ApiProxy>> getGroups(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
             @ApiParam(value = "Iql criteria", required = false) @RequestParam("s") Optional<String> criteria,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
@@ -2687,13 +2685,13 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<ApiProxy> iResultSet = (new ResultSetAdapter<Group, ApiProxy>(new IProxyAdapter<Group>("group"), pageSizeValue)).adapt(resultSet);
+            ApiResponse<ApiProxy> iResultSet = (new ResultSetAdapter<Group, ApiProxy>(new IProxyAdapter<Group>("group"), pageSizeValue)).adapt(resultSet);
 
             if (offset.isPresent()) {
                 iResultSet.setOffset(offset.get());
             }
 
-            return new ResponseEntity<IResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
         } finally {
             if (resultSet != null)
                 resultSet.close();
@@ -2707,9 +2705,9 @@ public class ApiController {
             value = "Get Group",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1280 - Group not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1280 - Group not found")})
     @RequestMapping(value = "{domain}/groups/{id}", method = RequestMethod.GET)
     public ResponseEntity<IGroup> getGroup(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -2728,12 +2726,12 @@ public class ApiController {
             value = "List Roles",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
     })
     @RequestMapping(value = "/{domain}/roles", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiProxy>> getRoles(
+    public ResponseEntity<ApiResponse<ApiProxy>> getRoles(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize,
@@ -2763,13 +2761,13 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<ApiProxy> iResultSet = (new ResultSetAdapter<Role, ApiProxy>(new IProxyAdapter<Role>("role"), pageSizeValue)).adapt(resultSet);
+            ApiResponse<ApiProxy> iResultSet = (new ResultSetAdapter<Role, ApiProxy>(new IProxyAdapter<Role>("role"), pageSizeValue)).adapt(resultSet);
 
             if (offset.isPresent()) {
                 iResultSet.setOffset(offset.get());
             }
 
-            return new ResponseEntity<IResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
         } finally {
             if (resultSet != null)
                 resultSet.close();
@@ -2783,9 +2781,9 @@ public class ApiController {
             value = "Get Role",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1300 - Role not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1300 - Role not found")})
     @RequestMapping(value = "{domain}/roles/{id}", method = RequestMethod.GET)
     public ResponseEntity<IRole> getRole(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -2811,12 +2809,12 @@ public class ApiController {
             value = "List Rules",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1100 - No Data"),
     })
     @RequestMapping(value = "/{domain}/security/rules", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiProxy>> getSecurityRules(
+    public ResponseEntity<ApiResponse<ApiProxy>> getSecurityRules(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
             @ApiParam(value = "Page size", required = false) @RequestParam("pageSize") Optional<Integer> pageSize) {
@@ -2837,13 +2835,13 @@ public class ApiController {
                 pageSizeValue = pageSize.get();
             }
 
-            IResponse<ApiProxy> iResultSet = (new ResultSetAdapter<SecurityRule, ApiProxy>(new IProxyAdapter<SecurityRule>("rule"), pageSizeValue)).adapt(resultSet);
+            ApiResponse<ApiProxy> iResultSet = (new ResultSetAdapter<SecurityRule, ApiProxy>(new IProxyAdapter<SecurityRule>("rule"), pageSizeValue)).adapt(resultSet);
 
             if (offset.isPresent()) {
                 iResultSet.setOffset(offset.get());
             }
 
-            return new ResponseEntity<IResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiProxy>>(iResultSet, HttpStatus.OK);
         } finally {
             if (resultSet != null)
                 resultSet.close();
@@ -2858,9 +2856,9 @@ public class ApiController {
             value = "Get Rule",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1290 - Rule not found")})
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1290 - Rule not found")})
     @RequestMapping(value = "{domain}/security/rules/{id}", method = RequestMethod.GET)
     public ResponseEntity<ISecurityRule> getSecurityRule(
             @ApiParam(value = "Domain name", required = true) @PathVariable String domain,
@@ -2879,14 +2877,14 @@ public class ApiController {
             value = "Adds a new external iDoc Object, or replaces it if it exists.",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 208, message = "1030 - Invalid version"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests"),
-            @ApiResponse(code = 400, message = "1150 - Invalid application"),
-            @ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
-            @ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 208, message = "1030 - Invalid version"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests"),
+            @io.swagger.annotations.ApiResponse(code = 400, message = "1150 - Invalid application"),
+            @io.swagger.annotations.ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
     })
     
     @RequestMapping(value = "/file/{application}/{domain}/{document}", method = RequestMethod.POST)
@@ -2944,13 +2942,13 @@ public class ApiController {
             value = "Create a new iDoc Object",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 208, message = "1030 - Invalid version"),
-            @ApiResponse(code = 404, message = "1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests"),
-            @ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
-            @ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 208, message = "1030 - Invalid version"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests"),
+            @io.swagger.annotations.ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
     })
     
     @RequestMapping(value = "/file/new", method = RequestMethod.POST)
@@ -2963,13 +2961,13 @@ public class ApiController {
             value = "Adds a new iDoc Object, or replaces it if it exists.",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 208, message = "1030 - Invalid version"),
-            @ApiResponse(code = 404, message = "1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests"),
-            @ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
-            @ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 208, message = "1030 - Invalid version"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests"),
+            @io.swagger.annotations.ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1250 - Class not found\n1400 - Invalid attribute name 'name'. Seeded attribute not found in file class\n1440 - Invalid relation name\n1420 - Attribute 'name' is required\n1410 - Invalid multiplicity for 'name'"),
     })
     @RequestMapping(value = "/file/{oid}/{id}", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateFile(
@@ -3032,10 +3030,10 @@ public class ApiController {
             value = "Get File",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
-            @ApiResponse(code = 400, message = "1150 - Invalid application"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 400, message = "1150 - Invalid application"),
     })
     @RequestMapping(value = "/file/{application}/{domain}/{document}", method = RequestMethod.GET)
     public ResponseEntity<ApiFile> getFile(
@@ -3088,10 +3086,10 @@ public class ApiController {
             value = "Get File",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
-            @ApiResponse(code = 400, message = "1150 - Invalid application"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 400, message = "1150 - Invalid application"),
     })
     @RequestMapping(value = "/file/{oid}/{id}", method = RequestMethod.GET)
     public ResponseEntity<ApiFile> getFile(
@@ -3149,12 +3147,12 @@ public class ApiController {
             value = "Update Eform Data",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests"),
-            @ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
-            @ApiResponse(code = 412, message = "1250 - Class not found\n1400"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests"),
+            @io.swagger.annotations.ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1250 - Class not found\n1400"),
     })
     @RequestMapping(value = "/eform/{oid}/{id}/{eform}", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateForm(
@@ -3199,12 +3197,12 @@ public class ApiController {
             value = "Update Value Eform Data",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests"),
-            @ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
-            @ApiResponse(code = 412, message = "1250 - Class not found\n1400"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests"),
+            @io.swagger.annotations.ApiResponse(code = 423, message = "1040 - Locked. The file is already in process"),
+            @io.swagger.annotations.ApiResponse(code = 412, message = "1250 - Class not found\n1400"),
     })
     @RequestMapping(value = "/valueform/{id}", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> updateValueForm(
@@ -3243,9 +3241,9 @@ public class ApiController {
             value = "Content EForm Field Options Values",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1210 - File not found"),
-            @ApiResponse(code = 429, message = "1020 - Too many requests")
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 429, message = "1020 - Too many requests")
     })
     @RequestMapping(value = "/file/{oid}/{id}/{eform}/{field}/options", method = RequestMethod.GET)
     public ResponseEntity<List<IFieldValue>> getEFormFieldOptions(
@@ -3281,8 +3279,8 @@ public class ApiController {
             value = "Value EForm Field Options Values",
             authorizations = {@Authorization(value = "basicAuth"), @Authorization(value = "bearerAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 404, message = "1210 - File not found")
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - File not found")
     })
     @RequestMapping(value = "/valueform/{id}/{field}/options", method = RequestMethod.GET)
     public ResponseEntity<List<IFieldValue>> getEValueFormFieldOptions(
@@ -3320,10 +3318,10 @@ public class ApiController {
             value = "Procedure Launch",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found"),
-            @ApiResponse(code = 404, message = "1210 - Procedure not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - Procedure not found"),
     })
     @RequestMapping(value = "/file/{application}/{domain}/{procedure}/new", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> startProcess(
@@ -3381,10 +3379,10 @@ public class ApiController {
             value = "Launcher execute",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found"),
-            @ApiResponse(code = 404, message = "1210 - Launcher not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - Launcher not found"),
     })
     @RequestMapping(value = "/file/{domain}/{launcher}/execute", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> launchProcess(
@@ -3447,9 +3445,9 @@ public class ApiController {
             value = "Delete File",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1200 - Domain not found\n1210 - File not found"),
     })
     
     @RequestMapping(value = "/file/{application}/{domain}/{document}", method = RequestMethod.DELETE)
@@ -3548,13 +3546,13 @@ public class ApiController {
             value = "List Files",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1100 - No Data"),
-            @ApiResponse(code = 400, message = "8500 - Criteria expression error. Predicate error\n8200 - Criteria expression error. Syntax error"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1100 - No Data"),
+            @io.swagger.annotations.ApiResponse(code = 400, message = "8500 - Criteria expression error. Predicate error\n8200 - Criteria expression error. Syntax error"),
     })
     @RequestMapping(value = "/file/{domain}/select", method = RequestMethod.GET)
-    public ResponseEntity<IResponse<ApiFile>> select(
+    public ResponseEntity<ApiResponse<ApiFile>> select(
             @ApiParam(value = "Domain name", required = true) @PathVariable("domain") String domainname,
             @ApiParam(value = "Iql criteria", required = false) @RequestParam("s") String statement,
             @ApiParam(value = "Offset", required = false) @RequestParam("offset") Optional<Long> offset,
@@ -3585,13 +3583,13 @@ public class ApiController {
 
             boolean includecrc = crcparameter.isPresent() && crcparameter.get().equals("true");
 
-            IResponse<ApiFile> iResultSet = (new ResultSetAdapter<KbeeIDoc, ApiFile>(new IDocAdapter(includecrc), pageSizeValue)).adapt(resultSet);
+            ApiResponse<ApiFile> iResultSet = (new ResultSetAdapter<KbeeIDoc, ApiFile>(new IDocAdapter(includecrc), pageSizeValue)).adapt(resultSet);
 
             if (offset.isPresent()) {
                 iResultSet.setOffset(offset.get());
             }
 
-            return new ResponseEntity<IResponse<ApiFile>>(iResultSet, HttpStatus.OK);
+            return new ResponseEntity<ApiResponse<ApiFile>>(iResultSet, HttpStatus.OK);
         } 
         finally {
             if (resultSet != null)
@@ -3606,9 +3604,9 @@ public class ApiController {
             value = "Delete Files",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 400, message = "8500 - Criteria expression error. Predicate error\n8200 - Criteria expression error. Syntax error"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 400, message = "8500 - Criteria expression error. Predicate error\n8200 - Criteria expression error. Syntax error"),
     })
     @RequestMapping(value = "/file/{domain}/delete", method = RequestMethod.POST)
     public ResponseEntity<ITransaction> deleteFiles(
@@ -3646,9 +3644,9 @@ public class ApiController {
             value = "Get Command",
             authorizations = {@Authorization(value = "basicAuth")})
     @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Ok"),
-            @ApiResponse(code = 403, message = "1010 - Access denied"),
-            @ApiResponse(code = 404, message = "1210 - Command not found\n1100 - No Data"),
+            @io.swagger.annotations.ApiResponse(code = 200, message = "Ok"),
+            @io.swagger.annotations.ApiResponse(code = 403, message = "1010 - Access denied"),
+            @io.swagger.annotations.ApiResponse(code = 404, message = "1210 - Command not found\n1100 - No Data"),
     })
     @RequestMapping(value = "/command/{id}", method = RequestMethod.GET)
     public ResponseEntity<ICommand> getCommand(
