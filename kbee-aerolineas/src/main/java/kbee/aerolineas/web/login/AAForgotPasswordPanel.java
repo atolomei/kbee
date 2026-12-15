@@ -184,6 +184,8 @@ public class AAForgotPasswordPanel extends Panel {
 		
 		String username = getUsername();
 		
+		username = username.toLowerCase();
+		
 		if (!username.contains("@")) {
 			username = username.trim()+"@aerolineas";
 		}
