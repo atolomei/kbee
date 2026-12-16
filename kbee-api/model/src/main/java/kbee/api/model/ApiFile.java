@@ -1,6 +1,5 @@
 package kbee.api.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -31,8 +30,8 @@ public class ApiFile extends ApiClassificable {
     private ApiProxy previousVersion;
     private ApiProxy workspace;
 
-    private List<ApiResource> resources = new ArrayList<>();
-
+    private List<ApiResource> resources = null;
+ 
     @Setter(AccessLevel.NONE)
     private List<ICustomAttributeValue> customAttributes;
 
