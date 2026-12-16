@@ -67,6 +67,7 @@ public class ApiFile extends ApiClassificable {
     }
 
     @Override
+    @JsonIgnore
     public String getDisplayName() {
         String displayName = getTitle();
 
