@@ -1,4 +1,4 @@
-package com.novamens.kbee.content.webapi.service;
+package kbee.api.service;
 
 import java.io.InputStream;
 

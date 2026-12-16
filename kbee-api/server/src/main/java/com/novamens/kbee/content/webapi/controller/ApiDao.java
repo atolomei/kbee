@@ -152,7 +152,7 @@ public interface ApiDao {
 	
 	public ResultSet getFiles(Library library, List<String> members, String sort, boolean facets);
 	
-	public ResultSet getFiles(Library library, Map<String, List<String>> filters, String sort, Boolean facets);
+	public ResultSet getFiles(Library library, Map<String, Object> filters, String sort, Boolean facets);
 	
 	public ResultSet getFolder(Site site, DataSet dataset, DataSetMember folder, String sort);
 

@@ -674,13 +674,13 @@ public class KbeeApiDao implements ApiDao {
 	}
 
 	
-	public ResultSet getFiles(Library library, Map<String, List<String>> filters, String sortCriteria, Boolean facets) {
+	public ResultSet getFiles(Library library, Map<String, Object> filters, String sortCriteria, Boolean facets) {
 		Query query = new LibraryQuery(getQueryIndex(), library, getSessionUser(), facets);
 		if (filters.get("facets")!=null) { 
 			query.getParameters().put("members", filters.get("facets"));
 		}
-		if (filters.get("text")!=null && !filters.get("text").isEmpty()) {
-			query.getParameters().put("text", filters.get("text").get(0));
+		if (filters.get("text")!=null) {
+			query.getParameters().put("text", filters.get("text"));
 		}
 		if (sortCriteria!=null) {
 			if ("modified".equals(sortCriteria)) {

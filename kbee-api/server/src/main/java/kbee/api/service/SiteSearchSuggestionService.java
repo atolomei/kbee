@@ -1,4 +1,4 @@
-package com.novamens.kbee.content.webapi.service;
+package kbee.api.service;
 
 import com.novamens.indexer.query.Suggestion;
 import com.novamens.kbee.portal.service.KbeeSuggestion;

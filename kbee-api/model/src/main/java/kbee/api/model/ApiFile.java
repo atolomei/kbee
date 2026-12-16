@@ -1,5 +1,6 @@
 package kbee.api.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -153,6 +154,9 @@ public class ApiFile extends ApiClassificable {
     }
 
     public void addRelation(ApiProxy relation) {
+      if (relationships == null) {
+      relationships = new ArrayList<>();
+     }
         getRelationships().add(relation);
     }
 }

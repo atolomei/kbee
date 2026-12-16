@@ -25,14 +25,7 @@
 
 	<context:component-scan base-package="com.novamens.kbee.content.webapi.controller" />
 
-	<beans:bean id="fileService" class="com.novamens.kbee.content.webapi.service.ApiBinaryServiceImpl">
+	<beans:bean id="fileService" class="kbee.api.service.ApiBinaryServiceImpl">
 	</beans:bean>
-
-	<!-- 
-	<beans:bean name="/fileService" class="org.springframework.remoting.caucho.HessianServiceExporter">
-		<beans:property name="service" ref="fileService"/>
-		<beans:property name="serviceInterface" value="com.novamens.content.webapi.service.ApiBinaryService"/>
-	</beans:bean>
-	-->
 
 </beans:beans>

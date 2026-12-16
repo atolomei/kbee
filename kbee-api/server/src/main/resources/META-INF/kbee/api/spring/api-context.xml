@@ -102,6 +102,6 @@
 		<property name="bean" value="apiSiteSearchSuggestionService"/>
 	</bean>
 	
-	<bean id="apiSiteSearchSuggestionService" class="com.novamens.kbee.content.webapi.service.SiteSearchSuggestionService" scope="prototype"/>
+	<bean id="apiSiteSearchSuggestionService" class="kbee.api.service.SiteSearchSuggestionService" scope="prototype"/>
 	
 </beans>

@@ -33,8 +33,6 @@ import kbee.api.model.ApiRefreshResponse;
 import kbee.api.model.ApiUser;
 import kbee.api.model.ApiLoginResponse;
 import kbee.api.model.ApiToken;
-import kbee.api.service.ApiError;
-import kbee.api.service.ApiException;
 
 @RestController
 public class JwksController {
