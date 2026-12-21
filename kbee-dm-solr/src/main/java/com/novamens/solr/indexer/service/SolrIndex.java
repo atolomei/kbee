@@ -503,7 +503,6 @@ public class SolrIndex extends KbeeJavaIndex {
 				query.set("cache", "false");
 			
 			query.setIncludeScore(true);
-
 			query.getQuery();
 			
 			if (sortfield!=null && !"".equals(sortfield) && !"relevance".equals(sortfield)) {

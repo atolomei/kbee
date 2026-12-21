@@ -329,7 +329,7 @@ public class KbeeApiDao implements ApiDao {
 		if (stringid.startsWith("u")) {
 			try {
 				long longid = Long.valueOf(stringid.substring(1));
-				User user = ServiceLocator.getService(com.novamens.service.SecurityService.class).findUserById(longid);
+				User user = ServiceLocator.getService(SecurityService.class).findUserById(longid);
 				if (user!=null) {
 		 			UserProfile profile = getContentDao().findUserProfileByUser(user);
 					List<DataSetMember> members = getContentDao().findMembersByEntity(profile.getEntity());
@@ -687,10 +687,25 @@ public class KbeeApiDao implements ApiDao {
 				query.getParameters().put("sort", "modified");
 				query.getParameters().put("ascending", "false");
 			}
-			if ("title".equals(sortCriteria)) {
-				query.getParameters().put("sort", "title_sort");
-				query.getParameters().put("ascending", "true");
-			}
+			else {
+				if ("title".equals(sortCriteria)) {
+					query.getParameters().put("sort", "title_sort");
+					query.getParameters().put("ascending", "true");
+				}
+				else {
+					if ("relevance".equals(sortCriteria)) {
+						query.getParameters().put("sort", "relevance");
+						query.getParameters().put("ascending", "false");
+					}
+					else {
+						Attribute attribute = getContentDao().findAttributeByName(sortCriteria,  getDomain().getId());
+						if (attribute!=null) {
+							query.getParameters().put("sort", attribute.getUniqueName()+"name_sort");
+							query.getParameters().put("ascending", "false");
+						}
+					}
+				}
+			}	
 		}
 		ResultSet resultSet = query.execute();
 		return resultSet;	

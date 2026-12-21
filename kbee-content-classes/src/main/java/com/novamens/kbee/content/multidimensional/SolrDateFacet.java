@@ -295,12 +295,14 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 	        SolrResultSet solrResultSet = (SolrResultSet) resultSet;
 
 	        SolrQuery query = new SolrQuery();
+	        
+	        com.novamens.solr.indexer.query.SolrQuery resulSetQuery =
+	       		(com.novamens.solr.indexer.query.SolrQuery)
+	       			solrResultSet.getQuery();
 
-	        String stm = ((com.novamens.solr.indexer.query.SolrQuery)
-	                solrResultSet.getQuery()).getSolrStatement();
-
-	        String fq = ((com.novamens.solr.indexer.query.SolrQuery)
-	                solrResultSet.getQuery()).getSolrFilterStatement();
+	        String stm = resulSetQuery.getSolrStatement();
+	        
+	        String fq = resulSetQuery.getSolrFilterStatement();
 
 	        if ((stm == null || "".equals(stm)) 
 	                && fq != null && !"".equals(fq)) {
@@ -320,10 +322,11 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 	        query.setRows(1);
 	        query.setHighlight(false);
 	        
-	        
-	        query.set("defType", "edismax");
-	        query.set("qf", "title^3.0 metainfo^2.0 text^1.0 portaltext^1.0");
-	        query.set("mm", "100%");
+	        if (resulSetQuery.isTextQuery()) {
+		        query.set("defType", "edismax");
+		        query.set("qf", "title^3.0 metainfo^2.0 text^1.0 portaltext^1.0");
+		        query.set("mm", "100%");
+	        }
 
 	        query.setFields(
 	                ((com.novamens.solr.indexer.query.SolrQuery)
