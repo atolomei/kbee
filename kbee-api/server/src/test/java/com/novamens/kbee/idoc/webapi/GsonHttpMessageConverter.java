@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package test.com.novamens.kbee.idoc.webapi;
+package com.novamens.kbee.idoc.webapi;
 
 import java.io.IOException;
 import java.io.InputStreamReader;

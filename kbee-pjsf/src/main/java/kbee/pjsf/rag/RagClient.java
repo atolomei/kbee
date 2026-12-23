@@ -3,6 +3,9 @@ package kbee.pjsf.rag;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import kbee.rag.api.model.VoicePath;
+import kbee.rag.api.response.DocumentVoicesResponse;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -314,7 +317,6 @@ public class RagClient {
 
     public List<VoicePath> getVoices(String documentId)
             throws IOException, InterruptedException {
-
-        return getDocumentVoices(documentId).getVoices();
+        return getDocumentVoices(documentId).voices();
     }
 }

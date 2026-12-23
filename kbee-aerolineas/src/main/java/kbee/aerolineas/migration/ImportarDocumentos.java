@@ -2917,9 +2917,6 @@ public class ImportarDocumentos extends AsyncCommand {
 		return (ContentDao)ServiceLocator.getService(BeansService.class).getBean("contentDao");
 	}
 	
-//	private SecurityDao getSecurityDao() {
-//		return (SecurityDao)ServiceLocator.getService(BeansService.class).getBean("securityDao");
-//	}
 	
 	private Index getIndex() {
 		return getDomain().getService(JavaIndexerService.class).getIndex();

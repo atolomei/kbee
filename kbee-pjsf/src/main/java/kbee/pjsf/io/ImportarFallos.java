@@ -46,8 +46,7 @@ import kbee.pjsf.rag.DissentsResponse;
 import kbee.pjsf.rag.DocumentReferencesResponse;
 import kbee.pjsf.rag.LegalReference;
 import kbee.pjsf.rag.RagClient;
-import kbee.pjsf.rag.VoiceNode;
-import kbee.pjsf.rag.VoicePath;
+import kbee.rag.api.model.VoicePath;
 import kbee.util.PropertiesFactory;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -64,6 +63,8 @@ public class ImportarFallos extends AsyncCommand {
 	private String references = null;
 	private String dissidence = null;
 	private String onlynew = null;
+    private ThesaurusService thesaurusService;
+
 	
 
     public ImportarFallos() {
@@ -89,6 +90,9 @@ public class ImportarFallos extends AsyncCommand {
 			com.novamens.hibernate.session.Session.setApi(true);
 			com.novamens.hibernate.session.Session.open();
 			ServiceLocator.getService(SecurityService.class).authenticate("root@pjsf");
+			
+			thesaurusService = new ThesaurusService(getDataSet("tesauro"));
+
 			
 			ragService = new RagClient(
 				"http://localhost:8081/",
@@ -564,7 +568,7 @@ public class ImportarFallos extends AsyncCommand {
 		}
 		
 		if (!equals(getList(sumario, "voz"), voces)) {
-				set(sumario, "voz", voces);
+			set(sumario, "voz", voces);
 			updates.add("voces");
 		}
 		
@@ -719,7 +723,7 @@ public class ImportarFallos extends AsyncCommand {
     		voces = new ArrayList<>();
     		List<VoicePath> voices = ragService.equivalentVoices(term);
     		for (VoicePath voicePath : voices) {
-    			DataSetMember voz = createVoz(voicePath);
+    			DataSetMember voz = thesaurusService.createVoz(voicePath);
 	    		if (voz!=null) {
 	    			
 		    		String alternativeDisplay = voz.getAlternativeDisplayName();
@@ -753,32 +757,32 @@ public class ImportarFallos extends AsyncCommand {
     	return finalvoces;
     }
     
-	private DataSetMember createVoz(VoicePath path) {
-		DataSetMember vozmember = null;
-		DataSetMember broadermember = null;
-		DataSet dataset =  getDataSet("Tesauro");
-		for (VoiceNode voz : path.getPath()) {
-			vozmember = getContentDao().findMemberByExternalId(voz.getId());
-			if (vozmember==null) {
-				vozmember= dataset.createMember();
-				vozmember.setExternalId(voz.getId());
-				vozmember.setStrValue(voz.getPreferredLabel());
-				if (broadermember!=null) {
-					List<DataSetMember> parents = List.of(broadermember);
-					((KbeeDataSetMember)vozmember).setParents(parents);
-					set(vozmember, "general", broadermember);
-				}
-				broadermember = vozmember;
-				getContentDao().save(vozmember);
-				getContentDao().flush();
-				vozmember = (DataSetMember)getContentDao().reload(vozmember);
-			}
-			else {
-				broadermember = vozmember;
-			}
-		}
-		return vozmember;
-	}
+//	private DataSetMember createVoz(VoicePath path) {
+//		DataSetMember vozmember = null;
+//		DataSetMember broadermember = null;
+//		DataSet dataset =  getDataSet("Tesauro");
+//		for (VoiceNode voz : path.getPath()) {
+//			vozmember = getContentDao().findMemberByExternalId(voz.getId());
+//			if (vozmember==null) {
+//				vozmember= dataset.createMember();
+//				vozmember.setExternalId(voz.getId());
+//				vozmember.setStrValue(voz.getPreferredLabel());
+//				if (broadermember!=null) {
+//					List<DataSetMember> parents = List.of(broadermember);
+//					((KbeeDataSetMember)vozmember).setParents(parents);
+//					set(vozmember, "general", broadermember);
+//				}
+//				broadermember = vozmember;
+//				getContentDao().save(vozmember);
+//				getContentDao().flush();
+//				vozmember = (DataSetMember)getContentDao().reload(vozmember);
+//			}
+//			else {
+//				broadermember = vozmember;
+//			}
+//		}
+//		return vozmember;
+//	}
     
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	private List<DataSetMember> findVozByAlternativeDisplay(String term) {

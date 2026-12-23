@@ -655,7 +655,7 @@ public class KbeeApiDao implements ApiDao {
 	}
 	
 	public ResultSet getFiles(Library library, List<String> members, String sortCriteria, boolean facets) {
-		Query query = new LibraryQuery(getQueryIndex(), library, getSessionUser(), facets);
+		Query query = new LibraryQuery(getQueryIndex(), library, getSessionUser(), facets, null);
 		if (members!=null && !members.isEmpty()) { 
 			query.getParameters().put("members", members);
 		}
@@ -675,13 +675,17 @@ public class KbeeApiDao implements ApiDao {
 
 	
 	public ResultSet getFiles(Library library, Map<String, Object> filters, String sortCriteria, Boolean facets) {
-		Query query = new LibraryQuery(getQueryIndex(), library, getSessionUser(), facets);
-		if (filters.get("facets")!=null) { 
-			query.getParameters().put("members", filters.get("facets"));
-		}
-		if (filters.get("text")!=null) {
-			query.getParameters().put("text", filters.get("text"));
-		}
+		Query query = new LibraryQuery(getQueryIndex(), 
+			library, 
+			getSessionUser(), 
+			facets,
+			filters);
+//		if (filters.get("facets")!=null) { 
+//			query.getParameters().put("members", filters.get("facets"));
+//		}
+//		if (filters.get("text")!=null) {
+//			query.getParameters().put("text", filters.get("text"));
+//		}
 		if (sortCriteria!=null) {
 			if ("modified".equals(sortCriteria)) {
 				query.getParameters().put("sort", "modified");

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="ragServiceFactory"
+          class="com.novamens.spring.service.SpringSystemServiceFactory">
+        <property name="bean" value="pjsfRagService"/>
+    </bean>
+
+    <bean id="ragRequestAdapter"
+          class="kbee.pjsf.rag.RagRequestAdapter"/>
+
+    <bean id="ragResponseAdapter"
+          class="kbee.pjsf.rag.RagResponseAdapter"/>
+
+    <bean id="pjsfRagService"
+          class="kbee.pjsf.rag.PjsfRagService">
+
+        <constructor-arg index="0" value="${rag.base-url}"/>
+        <constructor-arg index="1" value="${rag.request-timeout-ms:120000}"/>
+        <constructor-arg index="2" ref="ragRequestAdapter"/>
+        <constructor-arg index="3" ref="ragResponseAdapter"/>
+
+    </bean>
+
+</beans>

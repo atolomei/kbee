@@ -299,24 +299,6 @@ public abstract class AbstractCommand implements Command {
         callbackEvent(CommandLifecycleCallback::end);
     }
 
-	/*	@Override
-	public synchronized void stop() {
-		logger.info("User Stop.");
-		setResult("User Stop");
-		setState(CommandState.CANCELED);
-	}
-
-	public synchronized void end() {
-		setResult("COMPLETED");
-		setState(CommandState.COMPLETED);
-
-	}
-	public synchronized void error() {
-		setResult("ERROR");
-		setState(CommandState.ERROR);
-	}
-
-*/
 
 
     public double estimatedSecsToEnd() {

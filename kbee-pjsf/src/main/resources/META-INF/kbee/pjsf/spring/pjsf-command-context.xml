@@ -14,5 +14,8 @@
           class="kbee.pjsf.io.JuecesUpdate"
           scope="prototype"/>
           
+     <bean id="pjsf-vocess-update-command"
+          class="kbee.pjsf.io.VocesUpdate"
+          scope="prototype"/>
 
 </beans>

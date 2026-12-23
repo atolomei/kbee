@@ -1,4 +1,4 @@
-package test.com.novamens.kbee.idoc.webapi;
+package com.novamens.kbee.idoc.webapi;
 
 import java.util.ArrayList;
 import java.util.Arrays;
