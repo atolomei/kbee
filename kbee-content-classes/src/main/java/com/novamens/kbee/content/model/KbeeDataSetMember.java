@@ -40,6 +40,9 @@ import com.codesnippets4all.json.generators.JSONGenerator;
 import com.codesnippets4all.json.generators.JsonGeneratorFactory;
 import com.codesnippets4all.json.parsers.JSONParser;
 import com.codesnippets4all.json.parsers.JsonParserFactory;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.novamens.content.model.Attribute;
 import com.novamens.content.model.AttributeTemplate;
 import com.novamens.content.model.AttributeType;
@@ -464,30 +467,35 @@ public abstract class KbeeDataSetMember extends AbstractObject implements DataSe
 		return ((KbeeDataSetMember)object).getId().equals(getId());
 	}
 	
-	@SuppressWarnings("rawtypes")
 	private Json getAttributes() {
-		try {
-			if (jattributes==null) {
-				if(this.attributes == null) {
-					jattributes = new KbeeJson();
-				}
-				else {
-					JsonParserFactory factory = JsonParserFactory.getInstance();
-					JSONParser parser = factory.newJsonParser();
-					Map roots = parser.parseJson(this.attributes);
-					List root = (List)roots.get("root");
-					Map jsonData = (Map)root.get(0);
-					jattributes = new KbeeJson(jsonData);
-				}
-			}
-			
-		} catch (com.codesnippets4all.json.exceptions.JSONParsingException e) {
-			logger.error(e);
-			jattributes = new KbeeJson();
-		}
-		
-		return jattributes;
-		
+
+	    if (jattributes == null) {
+
+	        try {
+
+	            if (this.attributes == null) {
+	                jattributes = new KbeeJson();
+	            } else {
+
+	                ObjectMapper mapper = new ObjectMapper();
+
+	                List<Map<String, Object>> root = mapper.readValue(
+	                        this.attributes,
+	                        new TypeReference<List<Map<String, Object>>>() {}
+	                );
+
+	                jattributes = root.isEmpty()
+	                        ? new KbeeJson()
+	                        : new KbeeJson(root.get(0));
+	            }
+
+	        } catch (JsonProcessingException e) {
+	            logger.error(e);
+	            jattributes = new KbeeJson();
+	        }
+	    }
+
+	    return jattributes;
 	}
 
 

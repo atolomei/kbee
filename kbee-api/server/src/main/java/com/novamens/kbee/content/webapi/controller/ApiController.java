@@ -24,6 +24,7 @@ import kbee.api.model.ApiObject;
 import kbee.api.model.ApiProcedure;
 import kbee.api.model.ApiProxy;
 import kbee.api.model.ApiSearch;
+import kbee.api.model.ApiSearchOptions;
 import kbee.api.model.ApiSearchResult;
 import kbee.api.model.ApiValue;
 import kbee.api.model.ApiViewMode;
@@ -1743,9 +1744,11 @@ public class ApiController {
             ApiResponse<ApiSearchResult> iResultSet = (new SearchResultAdapter(
             		((KbeeUser)getUser()).getDomain(),
             		library!=null ? library.getKey() : "all",
-            		new SingleResultAdapter(), 
+            		new SingleResultAdapter(search.getAttributes()), 
             		search.getPageSize(), 
-            		search.getFacets())).adapt(resultSet);
+            		search.getFacets(),
+            		search.getOptions()))
+            		.adapt(resultSet);
             
             return new ResponseEntity<ApiResponse<ApiSearchResult>>(iResultSet, HttpStatus.OK);
         } 

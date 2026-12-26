@@ -680,12 +680,6 @@ public class KbeeApiDao implements ApiDao {
 			getSessionUser(), 
 			facets,
 			filters);
-//		if (filters.get("facets")!=null) { 
-//			query.getParameters().put("members", filters.get("facets"));
-//		}
-//		if (filters.get("text")!=null) {
-//			query.getParameters().put("text", filters.get("text"));
-//		}
 		if (sortCriteria!=null) {
 			if ("modified".equals(sortCriteria)) {
 				query.getParameters().put("sort", "modified");

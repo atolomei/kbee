@@ -23,6 +23,7 @@ public interface ResultSet extends Iterator<SearchResult>, Iterable<SearchResult
 	public List<Member> getMembers(String facetName);
 	public List<Member> getMembers(Facet facet);
 	public List<Member> getMembers(Facet facet, int max);
+	public List<Member> getMembers(Facet facet, String filter, int max);
 	public void setOptions(Map<String, FacetOptions> options);
 	public Cursor getCursor();
 }

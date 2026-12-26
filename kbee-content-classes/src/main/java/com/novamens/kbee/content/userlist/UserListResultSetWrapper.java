@@ -58,6 +58,9 @@ public class UserListResultSetWrapper implements ResultSet, SolrResultSet {
 	public List<Member> getMembers(Facet facet, int max) {
 		return resultset.getMembers(facet, max);
 	}
+	public List<Member> getMembers(Facet facet, String filter, int max) {
+		return resultset.getMembers(facet, filter, max);
+	}
 	public void setOptions(Map<String, FacetOptions> options) {
 		resultset.setOptions(options);
 	}

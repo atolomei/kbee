@@ -99,6 +99,11 @@ public class ListResultSet<T extends Serializable> implements ResultSet {
 	public List<Member> getMembers(Facet facet, int max) {
 		return null;
 	}
+	
+	@Override
+	public List<Member> getMembers(Facet facet, String filter, int max) {
+		return null;
+	}
 
 	@Override
 	public void setOptions(Map<String, FacetOptions> options) {

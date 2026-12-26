@@ -153,7 +153,11 @@ public class HibernateResultSet implements ResultSet {
 	public List<Member> getMembers(Facet facet, int max) {
 		return null;
 	}
-
+	
+	public List<Member> getMembers(Facet facet, String filter, int max) {
+		return null;
+	}
+	
 	public void setOptions(Map<String, FacetOptions> options) {
 	}
 

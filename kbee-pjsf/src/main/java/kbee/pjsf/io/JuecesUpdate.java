@@ -51,17 +51,28 @@ public class JuecesUpdate extends AsyncCommand {
      		
 			DataSet dataset = getDataSet("juez");
 			for (DataSetMember member :  getContentDao().getMembers(dataset, "strvalue")) {
-				String fullName = member.getStrValue();
-				int index = fullName.indexOf(",");
-				if (index>0) {
-					String lastName = fullName.substring(index+1).trim(); 
-					String firstName = fullName.substring(0,index);
-					firstName = firstName.replace(".", "");
-					firstName = firstName.trim();
-					set(member, "nombre", firstName);
-					set(member, "apellido", lastName);
-					getContentDao().save(member);
-					}
+//				String fullName = member.getStrValue();
+//				int index = fullName.indexOf(",");
+//				if (index>0) {
+//					String lastName = fullName.substring(index+1).trim(); 
+//					String firstName = fullName.substring(0,index);
+//					firstName = firstName.replace(".", "");
+//					firstName = firstName.trim();
+//					set(member, "nombre", firstName);
+//					set(member, "apellido", lastName);
+//					String dn = lastName;
+//					if (firstName!=null && !"".equals(firstName.trim()))
+//					dn += ", "+firstName;
+//					member.setStrValue(dn);
+//					getContentDao().save(member);
+//				}
+				String lastName = (String)get(member, "apellido"); 
+				String firstName = (String)get(member, "nombre"); 
+				String dn = lastName;
+				if (firstName!=null && !"".equals(firstName.trim()))
+				dn += ", "+firstName;
+				member.setStrValue(dn);
+				getContentDao().save(member);
 			}
 			
 			transaction.commit();
@@ -91,6 +102,13 @@ public class JuecesUpdate extends AsyncCommand {
 		(new KbeeClassificableScriptWrapper(content)).setValue(attribute, value);
 	}
 	
+	private Object get(Classificable content, String attribute) {
+		Object value = (new KbeeClassificableScriptWrapper(content)).getValue(attribute);
+		if (value instanceof KbeeClassificableScriptWrapper) {
+			value = ((KbeeClassificableScriptWrapper)value).getObject();
+		}
+		return value;
+	}
 	
 	private String getLoggerName(String lote) {
 		String name = logsPath +"/importacion-" + lote.toLowerCase() + "-";

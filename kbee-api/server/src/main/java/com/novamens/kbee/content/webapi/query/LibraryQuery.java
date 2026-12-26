@@ -25,12 +25,12 @@ import com.novamens.service.SecurityService;
 import com.novamens.service.ServiceLocator;
 import com.novamens.solr.indexer.query.SolrParametersQuery;
 
-import software.amazon.awssdk.services.ses.model.GetIdentityDkimAttributesRequest;
 
 public class LibraryQuery extends SolrParametersQuery {
 	private static final long serialVersionUID = 1L;
 	
 
+	@SuppressWarnings("unchecked")
 	public LibraryQuery(Index index, 
 		Library library, 
 		User user, 
@@ -56,7 +56,6 @@ public class LibraryQuery extends SolrParametersQuery {
 		getParameters().put("head", "true");
 		
 		getParameters().put("state", ENABLED);
-
 		
 		getParameters().put("domain", String.valueOf(getDomain().getId()));
 		getParameters().put("ascending", "false");

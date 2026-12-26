@@ -2,6 +2,7 @@ package com.novamens.kbee.content.webapi.type;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.novamens.content.multidimensional.FacetService;
 import com.novamens.content.multidimensional.FacetWrapper;
@@ -14,10 +15,11 @@ import com.novamens.indexer.query.SearchResult;
 import com.novamens.solr.indexer.query.SolrResultSet;
 
 import kbee.api.model.ApiSearchResult;
-import kbee.api.model.ApiViewMode;
+//import kbee.api.model.ApiViewMode;
 import kbee.api.model.ApiFacet;
 import kbee.api.model.ApiMember;
 import kbee.api.model.ApiResponse;
+import kbee.api.model.ApiSearchOptions;
 
 public class SearchResultAdapter implements Adapter<ResultSet, ApiResponse<ApiSearchResult>>{
 	
@@ -25,19 +27,21 @@ public class SearchResultAdapter implements Adapter<ResultSet, ApiResponse<ApiSe
 	private int pageSize;
 	private boolean includeFacets = false;
 	private Domain domain = null;
-	private ApiViewMode viewMode = ApiViewMode.Minimal;
-	String context;
+	private String context;
+	private ApiSearchOptions options;
 	
 	public SearchResultAdapter(Domain domain, 
 			String context, 
 			Adapter<SearchResult, ApiSearchResult> adapter, 
 			int pageSize, 
-			boolean includeFacets) {
+			boolean includeFacets,
+			ApiSearchOptions options) {
 		this.domain = domain;
 		this.context = context;
 		this.adapter = adapter;
 		this.pageSize = pageSize;
 		this.includeFacets = includeFacets;
+		this.options = options;
 	}
 	
 	public Adapter<SearchResult, ApiSearchResult> getAdapter() {
@@ -77,17 +81,27 @@ public class SearchResultAdapter implements Adapter<ResultSet, ApiResponse<ApiSe
 			ifacet.setName(facet.getName());
 			ifacet.setDisplayName(facet.getDisplayName());
 			List<ApiMember> imembers = new ArrayList<ApiMember>();
-			List<Member> members = resultSet.getMembers(facet, 200);
-				for (Member member : members) {
-					ApiMember imember = new ApiMember();
-					imember.setId(member.getPath());
-					imember.setPath(member.getPath());
-					imember.setDisplayName(member.getDisplayName());
-					imember.setCount(member.getCount());
-					imembers.add(imember);
-				}
-				ifacet.setValues(imembers);
-				facets.add(ifacet);
+			int maxMembers = options!=null 
+				? options.getFacetLimit()
+				: 200;
+			String filter = null; 
+			if (options!=null && 
+				options.getFacetOptions()!=null &&
+				options.getFacetOptions().get(facet.getName())!=null) {
+				filter = options.getFacetOptions().get(facet.getName()).getFilter();
+				maxMembers = options.getFacetOptions().get(facet.getName()).getLimit();
+			}
+			List<Member> members = resultSet.getMembers(facet, filter, maxMembers);
+			for (Member member : members) {
+				ApiMember imember = new ApiMember();
+				imember.setId(member.getPath());
+				imember.setPath(member.getPath());
+				imember.setDisplayName(member.getDisplayName());
+				imember.setCount(member.getCount());
+				imembers.add(imember);
+			}
+			ifacet.setValues(imembers);
+			facets.add(ifacet);
 		}
 		return facets;
 		

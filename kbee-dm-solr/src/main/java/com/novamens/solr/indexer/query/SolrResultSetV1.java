@@ -125,6 +125,10 @@ public class SolrResultSetV1 implements SolrResultSet {
 		return facet.getMembers(this, max);
 	}
 	
+	public List<Member> getMembers(Facet facet, String filter, int max) {
+		return facet.getMembers(this, filter, max);
+	}
+	
 	public void setOptions(Map<String,FacetOptions> options) {
 	}; 
 	

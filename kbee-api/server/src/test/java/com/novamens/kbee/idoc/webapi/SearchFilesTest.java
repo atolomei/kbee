@@ -13,8 +13,11 @@ import kbee.api.model.ApiSearchResult;
 
 class SearchFilesTest {
 
+    //private static final String BASE_URL =
+    //        "http://localhost:8080/api";
+    
     private static final String BASE_URL =
-            "http://localhost:8080/api";
+            "https://lex.kbee.io/api";
 
     private static final String DOMAIN = "pjsf";
 

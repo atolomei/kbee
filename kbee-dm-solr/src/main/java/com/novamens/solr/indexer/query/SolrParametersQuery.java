@@ -208,8 +208,10 @@ public class SolrParametersQuery extends SolrQuery  {
 						int i = ormember.indexOf("/");
 						String facetname = ormember.substring(0,i);
 						String memberid = ormember.substring(i+1);
-						if (memberid.contains(" ")) 
+						if (memberid.contains(" ") &&
+							!memberid.contains(" TO ")) { 
 							memberid="\""+memberid+"\"";
+						}	
 						SolrFacet facet = (SolrFacet)getIndex().getCube().getFacet(facetname);
 						if (m>0) 
 							statement.append(" OR ");

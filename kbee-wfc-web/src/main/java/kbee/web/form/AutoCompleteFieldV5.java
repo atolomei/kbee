@@ -927,7 +927,7 @@ public abstract class AutoCompleteFieldV5<T> extends TextField<T> {
     }
     
     protected boolean isSelectionBehavior() {
-    	return false;
+    	return true;
     }
 
     protected KbeeUser getSessionUser() {
