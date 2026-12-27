@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.TreeMap;
 
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.client.solrj.response.RangeFacet;
@@ -161,7 +162,10 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 		
 		@SuppressWarnings("rawtypes")
 		List<RangeFacet> ranges = response.getFacetRanges();
-		Map<Integer, Integer> yearsmap = new HashMap<Integer, Integer>();
+		// newest first, so the limit drops the oldest years
+		Map<Integer, Integer> yearsmap = new TreeMap<Integer, Integer>(Collections.reverseOrder());
+		// the relative ranges (last week, etc.) do not count for the limit
+		int ranged = members.size();
 		if (!ranges.isEmpty()) {
 			for (RangeFacet<?,?> range : ranges) {
 				if (range.getName().equals(getName())) {
@@ -184,7 +188,7 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 					}
 					if (yearsmap.keySet().size()>1) {
 						for (Integer year : yearsmap.keySet()) {
-							if (members.size()<maxmembers)
+							if (members.size()-ranged<maxmembers)
 							members.add(getMember(year, yearsmap.get(year)));
 						}
 					}
@@ -193,7 +197,7 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 							try {
 								Integer month = Integer.valueOf(count.getValue().substring(5, 7));
 								Integer year = Integer.valueOf(count.getValue().substring(0, 4));
-								if (members.size()<maxmembers)
+								if (members.size()-ranged<maxmembers)
 								members.add(getMember(year, month, count.getCount()));
 							}
 							catch (Exception e) {
@@ -220,7 +224,11 @@ public class SolrDateFacet extends SolrFacet implements Serializable {
 		return members;
 	}
 	
-	
+	/** dates have no text filter; the inherited method returns nothing for them */
+	@Override
+	public List<Member> getMembers(ResultSet resultSet, String filter, int maxmembers) {
+		return getMembers(resultSet, maxmembers);
+	}
 	
 	public boolean ordered() {
 		return true;
