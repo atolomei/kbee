@@ -1,0 +1,40 @@
+<wicket:panel>
+	<div class="row standard-canvas">
+		<div class="form-container col-md-9 col-lg-8 col-xs-12">
+			<h2><wicket:message key="title" /></h2>
+			<p wicket:id="status"></p>
+			<div wicket:id="message" class="alert alert-danger" role="alert"></div>
+
+			<div wicket:id="recovery" class="alert alert-info">
+				<p><strong><wicket:message key="recovery.title" /></strong></p>
+				<p><wicket:message key="recovery.help" /></p>
+				<pre wicket:id="codes"></pre>
+			</div>
+
+			<a wicket:id="begin" class="btn btn-primary"><wicket:message key="begin" /></a>
+
+			<form wicket:id="enrollment" autocomplete="off">
+				<p><wicket:message key="enrollment.scan" /></p>
+				<div wicket:id="qr"></div>
+				<p><wicket:message key="enrollment.manual" /> <code wicket:id="secret"></code></p>
+				<p><wicket:message key="enrollment.confirm" /></p>
+				<div class="form-group">
+					<input wicket:id="code" type="text" class="form-control" maxlength="24" autocomplete="one-time-code" wicket:message="aria-label:code" />
+				</div>
+				<button wicket:id="confirm" type="submit" class="btn btn-primary"><wicket:message key="confirm" /></button>
+			</form>
+
+			<form wicket:id="enabled" autocomplete="off">
+				<p wicket:id="remaining"></p>
+				<p><wicket:message key="enabled.help" /></p>
+				<div class="form-group">
+					<input wicket:id="code" type="text" class="form-control" maxlength="24" autocomplete="one-time-code" wicket:message="aria-label:code" />
+				</div>
+				<button wicket:id="renew" type="submit" class="btn btn-default"><wicket:message key="renew" /></button>
+				<button wicket:id="disable" type="submit" class="btn btn-danger"><wicket:message key="disable" /></button>
+			</form>
+
+			<a wicket:id="reset" class="btn btn-danger"><wicket:message key="reset" /></a>
+		</div>
+	</div>
+</wicket:panel>
