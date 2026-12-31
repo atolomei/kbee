@@ -1,0 +1,33 @@
+<wicket:panel>
+	<div class="container-fluid">
+		<div class="row">
+			<div class="login-background d-block mt-0 col-xs-12" style="overflow: auto;">
+				<div class="login-layout">
+					<div class="login-box-wrapper">
+						<div class="form-container">
+							<form action="/twofactor/check" method="post" class="text-center mt-1" autocomplete="off">
+								<fieldset style="float: left; width: 100%;">
+									<div class="bcv-title mb-2">Biblioteca Corporativa Virtual</div>
+									<div class="mt-3 mb-3 pt-2 pb-2"><img wicket:id="logo" style="max-height: 42px;" /></div>
+									<div class="mb-2 text-light"><strong><wicket:message key="title" /></strong></div>
+									<div class="mb-3 text-light"><wicket:message key="instructions" /></div>
+									<div class="mb-3">
+										<input name="code" type="text" class="form-control text-center" maxlength="24"
+											wicket:message="aria-label:code" autocomplete="one-time-code" autocapitalize="off"
+											spellcheck="false" required="required" autofocus="autofocus" />
+									</div>
+									<div class="mt-2 mb-3">
+										<button type="submit" class="btn btn-primary login"><wicket:message key="submit" /></button>
+									</div>
+									<div wicket:id="error-container" class="alert alert-danger mt-2 mb-2" role="alert"><span wicket:id="error" /></div>
+									<div class="mb-2 text-light"><wicket:message key="recovery" /></div>
+									<div class="mb-2"><a class="text-light" href="/login"><wicket:message key="back" /></a></div>
+								</fieldset>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</wicket:panel>
