@@ -28,6 +28,8 @@ public class ThesaurusService {
 			for (kbee.rag.api.model.VoiceNode voz : path.path()) {
 				vozmember = getContentDao().findMemberByExternalId(voz.id());
 				if (vozmember==null) {
+					DataSet thesaurus =
+					        (DataSet) getContentDao().reload(this.thesaurus);
 					vozmember= thesaurus.createMember();
 					vozmember.setExternalId(voz.id());
 					vozmember.setStrValue(voz.preferredLabel());

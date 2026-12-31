@@ -6,6 +6,7 @@ import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.http.WebRequest;
@@ -74,10 +75,15 @@ public class AALoginPage extends AbstractKbeeWebPage {
 		getSession().setLocale(locale);
 		
 		add(area);
-		area.add(new AALoginPanel("login", this.parameters));
+		area.add(newLoginPanel("login", this.parameters));
 
 	}
 	
+
+	/** First step (user and password) or second step (code) of the login */
+	protected Panel newLoginPanel(String id, PageParameters parameters) {
+		return new AALoginPanel(id, parameters);
+	}
 
 	@Override
 	public String getPageHelpKey() {

@@ -58,7 +58,6 @@ public class SignatureHandler extends AbstractRequestHandler {
 	
 	@Transactional
 	public ITransaction sign(String activityId, String eform, String deviceId) {
-	//public ITransaction sign(EFormData data, String deviceId) {
 		try {
 			
 	        KbeeWorkflowActivity activity = (KbeeWorkflowActivity)findActivityById(Long.valueOf(activityId));

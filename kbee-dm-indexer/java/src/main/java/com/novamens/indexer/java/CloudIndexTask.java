@@ -40,7 +40,7 @@ public class CloudIndexTask extends ObjectIndexTaskServiceRequest {
  			if (getObject() instanceof ResourceContainer) {
  				ApiFile file = (ApiFile)serialize(getObject());
  				for (ApiResource resource : file.getResources()) {
- 					ApiEvent event = ApiEvent.builder()
+ 			        ApiEvent<ApiResource> event = ApiEvent.<ApiResource>builder()
  						.type(ApiEventType.Update)
  						.object(resource)
  						.build();
@@ -48,7 +48,7 @@ public class CloudIndexTask extends ObjectIndexTaskServiceRequest {
  						.getService(QueueService.class)
  						.sendMessage("indexer.kbee", event);
  				}
-				ApiEvent event = ApiEvent.builder()
+ 			    ApiEvent<ApiFile> event = ApiEvent.<ApiFile>builder()
 					.type(((Content)getObject()).isHeadVersion() 
 						? ApiEventType.CheckIn
 						: ApiEventType.Update)

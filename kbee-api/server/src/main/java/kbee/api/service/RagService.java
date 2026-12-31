@@ -12,4 +12,9 @@ public interface RagService  extends SystemService {
     ApiResponse<ApiSearchResult> search(
             ApiSearch request
     );
+    
+    ApiResponse<ApiSearchResult> execute(
+            ApiSearch request
+    );
+
 }

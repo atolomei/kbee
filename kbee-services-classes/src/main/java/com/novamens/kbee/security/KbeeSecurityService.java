@@ -34,6 +34,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
+import com.novamens.kbee.security.twofactor.TwoFactorContextRepository;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
@@ -285,6 +286,10 @@ public class KbeeSecurityService implements SecurityService, EventListener {
 
 	    Authentication authentication =
 	        authenticationManager.authenticate(authRequest);
+
+	    if (authentication.getPrincipal() instanceof KbeeUserDetail)
+	        TwoFactorContextRepository.beforeAuthentication(
+	            Long.valueOf(((KbeeUserDetail) authentication.getPrincipal()).getId().toString()));
 
 	    SecurityContextHolder.getContext()
 	        .setAuthentication(authentication);

@@ -8,15 +8,21 @@ import java.util.regex.Pattern;
 import com.novamens.beans.BeansService;
 import com.novamens.content.base.Content;
 import com.novamens.content.dao.ContentDao;
+import com.novamens.content.dao.PortalDao;
+import com.novamens.content.library.Library;
 import com.novamens.content.user.UserService;
 import com.novamens.dom.Domain;
 import com.novamens.indexer.java.JavaIndexerService;
+import com.novamens.indexer.query.Query;
 import com.novamens.indexer.query.ResultSet;
 import com.novamens.indexer.service.Index;
+import com.novamens.kbee.content.webapi.query.LibraryQuery;
 import com.novamens.kbee.content.webapi.type.SearchResultAdapter;
 import com.novamens.kbee.content.webapi.type.SingleResultAdapter;
+import com.novamens.portal6.model.Site;
+import com.novamens.security.User;
+import com.novamens.service.SecurityService;
 import com.novamens.service.ServiceLocator;
-import com.novamens.solr.indexer.query.SolrParametersQuery;
 
 import kbee.api.model.ApiResponse;
 import kbee.api.model.ApiSearch;
@@ -37,7 +43,13 @@ public class RagResponseAdapter {
     	
     	Map<String, Content> map = getContentMap(response);
     	
-    	SolrParametersQuery solrQuery = new SolrParametersQuery(getQueryIndex());
+        Library library = null;
+        
+        if (request.getSite()!=null) {
+          	Site site = getPortalDao()
+          		.findSiteByURI(request.getSite(), getDomain());
+          	library = site.getLibrary();
+        }
     	
     	String ids = "";
     	for (Content content : map.values()) {
@@ -48,23 +60,34 @@ public class RagResponseAdapter {
     		ids += id.toString();
     	}
     	
-    	solrQuery.setParameter("externalid", "["+ids+"]");
-    	solrQuery.setIncludeFacets(true);
+		Query query = new LibraryQuery(getQueryIndex(), 
+				library, 
+				getUser(), 
+				request.getFacets(),
+				request.getFilters());
+		
+		query.setParameter("externalid", "["+ids+"]");
     	
-    	ResultSet resultSet = solrQuery.execute();
+    	ResultSet resultSet = query.execute();
+    	
+       	int offset = request.getPage()*request.getPageSize();
+       	if (offset==0) offset=1;
+        resultSet.absolute(offset);
     	
         ApiResponse<ApiSearchResult> iResultSet = (new SearchResultAdapter(
         		getDomain(),
         		"portals",
-        		new SingleResultAdapter(), 
+        		new SingleResultAdapter(request.getAttributes()), 
         		request.getPageSize(), 
         		true,
         		null)).adapt(resultSet);
         
     	Map<String, Object> metainfo = new HashMap<>();
-    	metainfo.put("llm", response.llm());
+    	metainfo.put("queryId", response.queryId());
     	metainfo.put("model", response.model());
+    	metainfo.put("llm", response.llm());
         iResultSet.setMetainfo(metainfo);
+        iResultSet.setOffset(offset==1?0:offset);
     	
         return iResultSet;
     }
@@ -97,20 +120,32 @@ public class RagResponseAdapter {
 
         return matcher.matches() ? matcher.group(1) : null;
     }
-    
  	
-	protected Index getQueryIndex() {
+	private Index getQueryIndex() {
 		return getDomain().getService(JavaIndexerService.class).getIndex();
 	}
 	
-	protected Domain getDomain() {
+	private Domain getDomain() {
 		Domain domain = ServiceLocator.getService(UserService.class).getDomain();
 		return domain;
 	}
-
-    
+	
 	private ContentDao getContentDao() {
-		return (ContentDao) ServiceLocator.getService(BeansService.class).getBean("contentDao");
+		return (ContentDao) ServiceLocator
+			.getService(BeansService.class)
+			.getBean("contentDao");
 	}
+	
+	private PortalDao getPortalDao() {
+		return (PortalDao)ServiceLocator
+			.getService(BeansService.class)
+			.getBean("portalDao");
+	}
+	
+    protected User getUser() {
+        return ServiceLocator
+        	.getService(SecurityService.class)
+        	.getSessionUser();
+    }
 
 }

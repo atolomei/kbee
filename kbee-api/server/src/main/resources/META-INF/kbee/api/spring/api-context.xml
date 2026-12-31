@@ -75,6 +75,12 @@
 	<bean id="value-eform-field-options-handler" class="com.novamens.kbee.content.webapi.handler.ValueFormFieldOptionsHandler" scope="prototype"/>
 	
 	<bean id="replica-handler" class="com.novamens.kbee.content.webapi.handler.ReplicaHandler" scope="prototype"/>
+	
+	<bean id="search-lexical-handler" class="kbee.api.handler.LexicalSearchHandler" scope="prototype"/>
+	
+	<bean id="search-rag-handler" class="kbee.api.handler.RagSearchHandler" scope="prototype"/>
+	
+	<bean id="query-execution-lexical-handler" class="kbee.api.handler.LexicalExecutionHandler" scope="prototype"/>
 		
 	<bean id="ApiMoveCommand" class="com.novamens.kbee.content.webapi.command.MoveCommand" scope= "prototype">
 		<property name="queue" ref="ApiMoveQueue"/>
@@ -97,11 +103,23 @@
 	
 	<bean id="ApiSerializer" class="com.novamens.kbee.content.webapi.type.ISerializer"/>
 	
-	
 	<bean id="apiSiteSearchSuggestionServiceFactory" class="com.novamens.spring.service.SpringObjectServiceFactory">
 		<property name="bean" value="apiSiteSearchSuggestionService"/>
 	</bean>
 	
 	<bean id="apiSiteSearchSuggestionService" class="kbee.api.service.SiteSearchSuggestionService" scope="prototype"/>
+	
+	<bean id="apiAuditServiceFactory" class="com.novamens.spring.service.SpringSystemServiceFactory">
+		<property name="bean" value="apiAuditService"/>
+	</bean>
+	
+	<bean id="apiAuditEventDao" class="kbee.api.audit.AuditEventDao"/>
+	
+	<bean id="apiAuditService" class="kbee.api.audit.KbeeAuditService" scope="prototype">
+		<constructor-arg>
+		    <ref bean="apiAuditEventDao"/>
+		</constructor-arg>
+	</bean>
+		
 	
 </beans>

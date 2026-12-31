@@ -4,7 +4,10 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import kbee.rag.api.model.VoicePath;
+import kbee.rag.api.request.SummaryRequest;
+import kbee.rag.api.request.TitleRequest;
 import kbee.rag.api.response.DocumentVoicesResponse;
+import kbee.rag.api.response.SummaryResponse;
 
 import java.io.IOException;
 import java.net.URI;
@@ -135,8 +138,7 @@ public class RagClient {
         String json = objectMapper.writeValueAsString(
                 new TitleRequest(summaryText, "ollama")
         );
-        
-
+   
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(120))
@@ -168,17 +170,16 @@ public class RagClient {
         return title;
     }
     
-    public String writeSummary(String text)
+    public Text writeSummary(String text)
             throws IOException, InterruptedException {
     	
 
         String url = baseUrl + "/api/judicial/summary";
 
         String json = objectMapper.writeValueAsString(
-                new TitleRequest(text, "ollama")
+                new SummaryRequest(text, "openrouter")
         );
-        
-
+ 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(120))
@@ -189,7 +190,7 @@ public class RagClient {
                         json, StandardCharsets.UTF_8
                 ))
                 .build();
-
+        
         HttpResponse<String> response = httpClient.send(
                 request,
                 HttpResponse.BodyHandlers.ofString(
@@ -204,11 +205,15 @@ public class RagClient {
                     + ": " + response.body()
             );
         }
-        
-        String summary = response.body();
 
-        return summary;
-    }
+        SummaryResponse summary =objectMapper.readValue(
+        	response.body(),
+        	new TypeReference<SummaryResponse>() {});
+        
+        return new Text(
+        	summary.summary(), 
+        	summary.model());
+    }    
     
     
     public  DissentsResponse dissents(String text)

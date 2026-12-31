@@ -9,11 +9,11 @@ import lombok.Data;
 
 @Data
 @Builder
-public class ApiEvent implements Serializable {
+public class ApiEvent<T> implements Serializable {
 	private static final long serialVersionUID = 1L;
 
-	private UUID eventId;
-	private ApiObject object;
+	private UUID id;
+	private T object;
 	private ApiEventType type;
 	private OffsetDateTime time;
 }

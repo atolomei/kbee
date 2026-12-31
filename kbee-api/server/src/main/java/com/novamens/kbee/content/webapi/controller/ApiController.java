@@ -5,11 +5,9 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -24,7 +22,6 @@ import kbee.api.model.ApiObject;
 import kbee.api.model.ApiProcedure;
 import kbee.api.model.ApiProxy;
 import kbee.api.model.ApiSearch;
-import kbee.api.model.ApiSearchOptions;
 import kbee.api.model.ApiSearchResult;
 import kbee.api.model.ApiValue;
 import kbee.api.model.ApiViewMode;
@@ -133,7 +130,6 @@ import com.novamens.kbee.content.webapi.handler.FileFormUpdateHandler;
 import com.novamens.kbee.content.webapi.handler.FileUpdateAbstractHandler;
 import com.novamens.kbee.content.webapi.handler.ProcessLaunchHandler;
 import com.novamens.kbee.content.webapi.handler.ReplicaHandler;
-import com.novamens.kbee.content.webapi.handler.RequestHandler;
 import com.novamens.kbee.content.webapi.handler.SignatureHandler;
 import com.novamens.kbee.content.webapi.handler.SignatureUpdateHandler;
 import com.novamens.kbee.content.webapi.handler.TakeTaskHandler;
@@ -223,7 +219,7 @@ import com.novamens.workflow.Procedure;
 @RequestMapping("/*")
 @Api(authorizations = {@Authorization(value = "basicAuth")})
 @CrossOrigin(origins="http://localhost:3001")
-public class ApiController {
+public class ApiController extends ApiBaseController {
 
 	// ApiLogger must be "Info"
 	static private Logger logger = LogManager.getLogger("ApiLogger");
@@ -1756,7 +1752,11 @@ public class ApiController {
             ServiceLocator.getService(TrafficControlService.class).release(pass);
             if (resultSet!=null) resultSet.close();
         }
-    } 
+    }
+    
+  
+    
+ 	
     
     @ApiOperation(
     		value = "Get Suggestions",
@@ -2095,7 +2095,6 @@ public class ApiController {
 
 
         try {
-        	//checkOrAddDevice(event.getDevice());
             ITransaction transaction = ((WorkflowActivityHandler) getHandler("workflow-activity")).add(id, note);
             return new ResponseEntity<ITransaction>(transaction, HttpStatus.OK);
         } 
@@ -2224,25 +2223,6 @@ public class ApiController {
         
         try {
 	        checkOrAddDevice(idevice);
-	    	
-//	        KbeeWorkflowActivity activity = (KbeeWorkflowActivity)getApiDao().findActivityById(Long.valueOf(activityId));
-//	        if (activity==null || !activity.getContent().getDomain().equals(getDomain())) {
-//	            throw new ApiException(HttpStatus.NOT_FOUND, ApiError.ACTIVITY_NOT_FOUND);
-//	        }
-//	        
-//	        if (!activity.getUser().equals(getUser())) {
-//	            throw new ApiException(HttpStatus.FORBIDDEN, ApiError.ACCESS_DENIED);
-//	        }
-//	        
-//	        EForm form = getApiDao().findFormById(Long.valueOf(eform));
-//	        if (form==null) {
-//	            throw new ApiException(HttpStatus.NOT_FOUND, ApiError.FORM_NOT_FOUND);
-//	        }
-//	        
-//	        EFormData data = activity.getContent().getFormData(new KbeeTaskForm(form));
-//	        if (data==null) {
-//	            throw new ApiException(HttpStatus.NOT_FOUND, ApiError.NO_DATA);
-//	        }
 	        
 	        ITransaction transaction = ((SignatureHandler) getHandler("signature")).sign(activityId, eform, idevice.getId());
 	        
@@ -3901,48 +3881,13 @@ public class ApiController {
         }
     }
 
-    /**
-     * ------------------------------------------------------------------------------------------------------------------------
-     */
-    private RequestHandler getHandler(String handlername) {
-        return (RequestHandler) ServiceLocator.getService(BeansService.class).getBean(handlername + "-handler");
-    }
+
 
     /**
      * ------------------------------------------------------------------------------------------------------------------------
      */
 
-    private Set<String> notHandledAppliactions = new HashSet<String>();
-    private Set<String> notHandledClass = new HashSet<String>();
 
-    private RequestHandler getHandler(ApiFile file, String handlername) {
-        RequestHandler handler = null;
-        if (file.getApplication() != null && file.getClassName() != null) {
-            String classhandler = file.getApplication() + "-" + file.getClassName().toLowerCase() + "-" + handlername + "-handler";
-            if (!notHandledClass.contains(classhandler)) {
-                try {
-                    handler = (RequestHandler) ServiceLocator.getService(BeansService.class).getBean(classhandler);
-                } catch (Exception e) {
-                }
-                if (handler == null) {
-                    notHandledClass.add(classhandler);
-                }
-            }
-        }
-        if (handler == null && file.getApplication() != null && !notHandledAppliactions.contains(file.getApplication())) {
-            try {
-                handler = (RequestHandler) ServiceLocator.getService(BeansService.class).getBean(file.getApplication() + "-" + handlername + "-handler");
-            } catch (Exception e) {
-            }
-            if (handler == null) {
-                notHandledAppliactions.add(file.getApplication());
-            }
-        }
-        if (handler == null) {
-            handler = (RequestHandler) ServiceLocator.getService(BeansService.class).getBean(handlername + "-handler");
-        }
-        return handler;
-    }
 
     /**
      * ------------------------------------------------------------------------------------------------------------------------
@@ -3951,58 +3896,6 @@ public class ApiController {
         return ServiceLocator.getService(SecurityService.class).isMember(group.getId());
     }
     
-    /**
-     * ------------------------------------------------------------------------------------------------------------------------
-     */
-    private void checkOrAddDevice(IDevice idevice) {
-    	checkDevice(idevice, true);
-    }
-    
-//    private void checkDevice(IDevice idevice) {
-//    	checkDevice(idevice, false);
-//    }
-    
-    private void checkDevice(String deviceId) {
-    	UserDevice device = getDevice(deviceId);
-    	if (device == null) {
-    		if (getDomain().getSecurityLevel()>1) {
-    			throw new ApiException(HttpStatus.FORBIDDEN, ApiError.DEVICE_NOT_REGISTERED);
-    		}
-    	}	
-    	else {
-    		if (!ObjectState.ENABLED.equals(device.getState())) {
-    			throw new ApiException(HttpStatus.FORBIDDEN, ApiError.DEVICE_NOT_REGISTERED);
-    		}
-    	}
-    }
-    
-    private void checkDevice(IDevice idevice, boolean addIfNotExist) {
-    	UserDevice device = getDevice(idevice.getId());
-    	if (device == null) {
-    		if (getDomain().getSecurityLevel()>1) {
-    			throw new ApiException(HttpStatus.FORBIDDEN, ApiError.DEVICE_NOT_REGISTERED);
-    		}
-    		else {
-    			if (addIfNotExist) {
-    				((DeviceUpdateHandler) getHandler("device-add")).add(idevice);
-    			}
-    		}
-    	}
-    	else {
-    		if (!ObjectState.ENABLED.equals(device.getState())) {
-    			throw new ApiException(HttpStatus.FORBIDDEN, ApiError.DEVICE_NOT_REGISTERED);
-    		}
-    	}
-    }
-
-    private UserDevice getDevice(String deviceId) {
-        for (UserDevice device : ServiceLocator.getService(UserService.class).getSessionUserProfile().getDevices()) {
-        	if (device.getDeviceId().equals(deviceId)) {
-        		return device;
-        	}
-        }
-        return null;
-    }
 
     /**
      * ------------------------------------------------------------------------------------------------------------------------
@@ -4021,14 +3914,5 @@ public class ApiController {
     /**
      * ------------------------------------------------------------------------------------------------------------------------
      */
-    protected Domain getDomain() {
-        return ServiceLocator.getService(UserService.class).getDomain();
-    }
 
-    /**
-     * ------------------------------------------------------------------------------------------------------------------------
-     */
-    private User getUser() {
-        return ServiceLocator.getService(SecurityService.class).getSessionUser();
-    }
 }

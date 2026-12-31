@@ -391,45 +391,14 @@
 	  			<value>com.novamens.kbee.portal.model.KbeeBlockListView</value>
 	  			<value>com.novamens.kbee.portal.model.library.KbeeBlockGenericContentList</value>
 	  			
-	  			
-	  			<!-- value>com.novamens.kbee.portal.model.KbeeBlockDummy</value-->
-	  			
-	  			
 				<value>com.novamens.kbee.portal.model.KbeeSiteFavorites</value>
 				
 				<value>com.novamens.kbee.portal.model.KbeeViewBK</value>
 				<value>com.novamens.kbee.portal.model.KbeeViewBKLink</value>
 				<value>com.novamens.kbee.portal.model.KbeeViewDetailContent</value>
 				<value>com.novamens.kbee.portal.model.KbeeViewBKIQL</value>
-	  			
-	  			
-  				<!-- value>com.novamens.kbee.portal.model.KbeeDiagrammableSite</value>
-				<value>com.novamens.kbee.portal.model.KbeeDiagrammablePage</value>
-				<value>com.novamens.kbee.portal.model.KbeeArea</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlock</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockText</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockX</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockGlobalFooter</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockListSite</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockListContent</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockListView</value>
-				<value>com.novamens.kbee.portal.model.KbeeViewBK</value>
-				<value>com.novamens.kbee.portal.model.KbeeViewBKLink</value>
-				<value>com.novamens.kbee.portal.model.publish.KbeeViewBKSite</value>
-				<value>com.novamens.kbee.portal.model.publish.KbeeViewBKContent</value>
-				<value>com.novamens.kbee.portal.model.publish.KbeeViewBKBlock</value>
-				<value>com.novamens.kbee.portal.model.KbeeViewDetailContent</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockBanners</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockSiteComponents</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockContact</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockRecentViews</value>
-				<value>com.novamens.kbee.portal.model.KbeeSiteFavorites</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockImageViewer</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockSelectList</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockSearchExternal</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockWallMiniViewer</value>
-				<value>com.novamens.kbee.portal.model.KbeeBlockGalleryMiniViewer</value  -->
 
+				<value>kbee.api.audit.AuditEvent</value>
 
 				<value>com.novamens.kbee.content.model.KbeeUserListClassification</value>
 				<value>com.novamens.kbee.content.userlist.KbeeUserList</value>

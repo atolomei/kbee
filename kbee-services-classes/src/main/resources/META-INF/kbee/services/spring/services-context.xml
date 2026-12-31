@@ -62,6 +62,11 @@ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 		<constructor-arg index="0" ref="sessionFactory"/>
 	</bean>
 
+	<bean id="twoFactorService" class="com.novamens.kbee.security.twofactor.TwoFactorService">
+		<property name="dataSource" ref="dataSource"/>
+		<property name="schema" value="${jdbc.schema}"/>
+	</bean>
+
 	<bean id="UserUpdateListener" class="com.novamens.kbee.security.UserUpdateListener"/>
 
 	<!-- Parameters -->

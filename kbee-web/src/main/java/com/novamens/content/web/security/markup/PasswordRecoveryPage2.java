@@ -1,6 +1,8 @@
 package com.novamens.content.web.security.markup;
 
 
+import javax.servlet.http.HttpServletRequest;
+import com.novamens.kbee.security.twofactor.TwoFactorContextRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -362,6 +364,9 @@ public class PasswordRecoveryPage2 extends AbstractKbeeWebPage {
 						PasswordResetForm.this.feedback.setVisible(true);
 					} 
 					else {
+						// with a second factor, the recovery must not open a web session
+						TwoFactorContextRepository.beforeAuthentication(Long.valueOf(user.getId().toString()),
+								(HttpServletRequest) RequestCycle.get().getRequest().getContainerRequest());
 						ServiceLocator.getService(SecurityService.class).authenticate(user.getName());
 						// solo una instancia de usuario por sesion: la del profile de usario
 						UserProfile profile = getContentDao().findUserProfileByUser(user);

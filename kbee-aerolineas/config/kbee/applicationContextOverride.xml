@@ -19,7 +19,9 @@
     <sec:http  pattern="/oauth2/**" entry-point-ref="AuthenticationEntryPoint">
     -->
 
-	<sec:http auto-config="true">
+	<import resource="classpath:META-INF/kbee/security/two-factor-web.xml"/>
+
+	<sec:http auto-config="true" security-context-repository-ref="twoFactorContextRepository">
 
 
 		<sec:session-management>
@@ -50,6 +52,7 @@
 						password-parameter="j_password"
 						login-processing-url="/j_spring_security_check"
 						authentication-details-source-ref="authDetailSource"
+						authentication-success-handler-ref="twoFactorLogin"
 						authentication-failure-url="/login?login_error=1"
 		/>
 
@@ -61,6 +64,7 @@
 
 		<sec:intercept-url pattern="/" access="permitAll"/>
 		<sec:intercept-url pattern="/login" access="permitAll"/>
+		<sec:intercept-url pattern="/twofactor/**" access="permitAll"/>
 		<sec:intercept-url pattern="/signup" access="permitAll"/>
 		<sec:intercept-url pattern="/signup/**" access="permitAll"/>
 
@@ -218,6 +222,7 @@
 		<sec:custom-filter ref="OAuth2RedirectFilter" position="CHANNEL_FILTER"/>
 		<sec:custom-filter ref="kbeeOauth2Filter" position="PRE_AUTH_FILTER"/>
 		-->
+		<sec:custom-filter ref="twoFactorFilter" after="BASIC_AUTH_FILTER"/>
 		<sec:access-denied-handler ref="KbeeAccessDeniedHandler"/>
 	</sec:http>
 

@@ -46,10 +46,13 @@ import kbee.pjsf.rag.DissentsResponse;
 import kbee.pjsf.rag.DocumentReferencesResponse;
 import kbee.pjsf.rag.LegalReference;
 import kbee.pjsf.rag.RagClient;
+import kbee.pjsf.rag.Text;
 import kbee.rag.api.model.VoicePath;
+import kbee.rag.api.response.SummaryResponse;
 import kbee.util.PropertiesFactory;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import software.amazon.awssdk.services.textract.model.TextractResponse;
 
 
 public class ImportarFallos extends AsyncCommand {
@@ -62,6 +65,7 @@ public class ImportarFallos extends AsyncCommand {
 	private String logsPath;
 	private String references = null;
 	private String dissidence = null;
+	private String summary = null;
 	private String onlynew = null;
     private ThesaurusService thesaurusService;
 
@@ -80,6 +84,7 @@ public class ImportarFallos extends AsyncCommand {
 			references = (String)getParameter("references");
 			dissidence =  (String)getParameter("dissidence");
 			onlynew =  (String)getParameter("onlynew");
+			summary =  (String)getParameter("summary");
 			
     		logsPath = PropertiesFactory
 	 				.getInstance("kbee")
@@ -522,15 +527,22 @@ public class ImportarFallos extends AsyncCommand {
 			updates.add("tipo");
 		}
 		
-//		String resumen = (String)get(fallo, "resumen");
-//		
-//		if (resumen==null) {
-//			resumen = getResumen(file.text());
-//	    	String html = textToHtml(resumen);
-//			set(fallo, "resumen", html);
-//			updates.add("resumen");
-//
-//		}
+    	if (getList(fallo, "voz")==null || getList(fallo, "voz").isEmpty()) {
+			List<DataSetMember>voces =  getVocesFallo(fallo.getExternalId());
+			set(fallo, "voz", voces);
+			updates.add("voz");
+    	}
+		
+		if ("true".equals(summary)) {
+			String resumen = (String)get(fallo, "resumen");
+			if (resumen==null) {
+				Text texto = getResumen(file.text());
+		    	String html = textToHtml(texto.getText());
+				set(fallo, "resumen", html);
+				set(fallo, "autorresumen", texto.getAuthor());
+				updates.add("resumen");
+			}
+		}
 		
 		return updates;
     }
@@ -669,7 +681,19 @@ public class ImportarFallos extends AsyncCommand {
 		return updates;	
 	}
 
-    
+	private List<DataSetMember> getVocesFallo(String id) throws IOException, InterruptedException {
+		List<DataSetMember> members = new ArrayList<>();
+		if (Integer.valueOf(id)<53000) {
+			return members;
+		}
+		List<VoicePath> voces = ragService.getVoices("fallo-"+id);
+		for (VoicePath path : voces) {
+			DataSetMember member = thesaurusService.createVoz(path);
+			members.add(member);
+		}
+		return members;
+	}
+	
     
     private List<DataSetMember> getVoces(List<String> terms) throws IOException, InterruptedException {
     	List<DataSetMember> voces = new ArrayList<>();
@@ -686,9 +710,9 @@ public class ImportarFallos extends AsyncCommand {
 		return title;
     }
     
-    private String getResumen(String text) throws IOException, InterruptedException {
-		String resumen = ragService.writeSummary(text);
-		return resumen;
+    private Text getResumen(String text) throws IOException, InterruptedException {
+		Text summary = ragService.writeSummary(text);
+		return summary;
     }
     
     private List<DissentSummary> getDisidencias(String text) throws IOException, InterruptedException {

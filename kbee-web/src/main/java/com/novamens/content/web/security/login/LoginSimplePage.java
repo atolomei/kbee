@@ -8,6 +8,7 @@ import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.http.WebRequest;
@@ -74,7 +75,7 @@ private static Logger logger = Logger.getLogger(LoginSimplePage.class.getName())
 		area.add(new AttributeModifier("class", "all " + ServiceLocator.getService(BrandingService.class).getLoginCss()));
 		add(area);
 
-		area.add(new LoginPanelV6("login", this.parameters));
+		area.add(newLoginPanel("login", this.parameters));
 
 		// ------------------
 		// Background
@@ -94,6 +95,11 @@ private static Logger logger = Logger.getLogger(LoginSimplePage.class.getName())
 		
 	}
 	
+	/** First step (user and password) or second step (code) of the login */
+	protected Panel newLoginPanel(String id, PageParameters parameters) {
+		return new LoginPanelV6(id, parameters);
+	}
+
 	@Override
 	public String getPageHelpKey() {
 		return  getApplicationMenuSection().getKey() + "-" + this.getClass().getSimpleName().toLowerCase();

@@ -446,6 +446,17 @@ public class UserMainPanel extends ObjectEditor<Person> implements PageMainTabs 
 				});
 			}
 			
+			if (getUserProfile().getUser()!=null && (ismyaccount || role_security)) {
+				tabs.add(new AbstractTabKB(getLabel("editor.twofactor"), "twofactor") {
+					@Override
+					public Panel getPanel(String panelId) {
+						return new UserTwoFactorEditor(panelId, 
+							getProfileModel(), 
+							role_security);
+					}
+				});
+			}
+			
 			if (!ismyaccount && "true".equals(DigitalSignatureEnabled)) {
 				tabs.add(new AbstractTabKB(getLabel("sms"), "sms") {
 					@Override

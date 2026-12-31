@@ -16,6 +16,7 @@ import com.novamens.content.user.UserService;
 import com.novamens.hibernate.session.Session;
 import com.novamens.kbee.metrics.KbeeSystemMetricsService;
 import com.novamens.kbee.security.KbeeWebAuthenticationDetails;
+import com.novamens.kbee.security.twofactor.TwoFactorLogin;
 import com.novamens.logging.LoginEvent;
 import com.novamens.security.User;
 import com.novamens.service.SecurityService;
@@ -40,8 +41,10 @@ public class AuthenticationEventListener implements ApplicationListener<Abstract
 		boolean opensession = Session.get()==null;
 		
 		if (event instanceof AuthenticationSuccessEvent) {
+			// outside the try: if it fails there is no session to close
+			boolean login = isWebSession(event) && !isWaitingSecondFactor(event);
 			try {
-				if (isWebSession(event)) {
+				if (login) {
 					
 					if (opensession) 
 						Session.open();
@@ -78,6 +81,12 @@ public class AuthenticationEventListener implements ApplicationListener<Abstract
 					: "" ));
 			
 		}
+	}
+	
+	/** Only the password was verified: the event is published again when the login is complete */
+	private boolean isWaitingSecondFactor(AbstractAuthenticationEvent event) {
+		KbeeWebAuthenticationDetails details = (KbeeWebAuthenticationDetails)event.getAuthentication().getDetails();
+		return TwoFactorLogin.isWaiting(details.getRequest(), event.getAuthentication());
 	}
 	
 	private boolean isWebSession(AbstractAuthenticationEvent event) {

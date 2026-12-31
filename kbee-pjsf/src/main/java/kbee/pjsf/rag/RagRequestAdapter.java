@@ -1,6 +1,5 @@
 package kbee.pjsf.rag;
 
-import java.util.Map;
 
 import kbee.api.model.ApiSearch;
 import kbee.api.model.ApiSearchOptions;
@@ -17,28 +16,28 @@ public class RagRequestAdapter {
         return new RagRequest(
                 request.getText(),
                 request.getFilters(),
-                null,
-                null,
+                options.getTopK(),
+                options.getLlm(),
                 null,
                 null
         );
     }
 
-    private Integer getInteger(Map<String, Object> options, String key) {
-
-        Object value = options.get(key);
-
-        return value instanceof Number number
-                ? number.intValue()
-                : null;
-    }
-
-    private String getString(Map<String, Object> options, String key) {
-
-        Object value = options.get(key);
-
-        return value instanceof String text
-                ? text
-                : null;
-    }
+//    private Integer getInteger(Map<String, Object> options, String key) {
+//
+//        Object value = options.get(key);
+//
+//        return value instanceof Number number
+//                ? number.intValue()
+//                : null;
+//    }
+//
+//    private String getString(Map<String, Object> options, String key) {
+//
+//        Object value = options.get(key);
+//
+//        return value instanceof String text
+//                ? text
+//                : null;
+//    }
 }

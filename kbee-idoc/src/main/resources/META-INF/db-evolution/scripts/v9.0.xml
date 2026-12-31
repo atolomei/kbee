@@ -10,6 +10,42 @@
         <tagDatabase tag="9.0"/>
     </changeSet>
 
+    <!-- Segundo factor del login web (com.novamens.kbee.security.twofactor.TwoFactorService) -->
+    <changeSet id="user_two_factor" author="aferraria">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="user_two_factor"/></not>
+        </preConditions>
+        <createTable tableName="user_two_factor">
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_two_factor_pkey"/>
+            </column>
+            <column name="secret" type="varchar(1024)" remarks="Encriptado con EncryptionSystemService">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_counter" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="failed_attempts" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="locked_until" type="timestamp with time zone"/>
+            <column name="created_at" type="timestamp with time zone">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createTable tableName="user_two_factor_code">
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_two_factor_code_pkey"/>
+            </column>
+            <column name="code_hash" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_two_factor_code_pkey"/>
+            </column>
+        </createTable>
+    </changeSet>
+
 
 
 

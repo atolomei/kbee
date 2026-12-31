@@ -42,6 +42,10 @@ public class PjsfRagService implements RagService {
 
     @Override
     public ApiResponse<ApiSearchResult> search(ApiSearch request) {
+    	
+    	if (request.getQueryId()!=null) {
+    		return execute(request);
+    	}
 
         RagRequest ragRequest = requestAdapter.adapt(request);
 
@@ -65,4 +69,27 @@ public class PjsfRagService implements RagService {
         return response;
         
     }
+    
+    @Override
+    public ApiResponse<ApiSearchResult> execute(ApiSearch request) {
+
+        if (request.getQueryId() == null) {
+            throw new IllegalArgumentException("Missing RAG queryId");
+        }
+
+        RagResponse ragResponse = webClient.post()
+                .uri("/api/rag/queries/{queryId}/results",
+                        request.getQueryId())
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .bodyToMono(RagResponse.class)
+                .block(requestTimeout);
+
+        if (ragResponse == null) {
+            throw new IllegalStateException("Empty RAG response");
+        }
+
+        return responseAdapter.adapt(request, ragResponse);
+    }
+
 }

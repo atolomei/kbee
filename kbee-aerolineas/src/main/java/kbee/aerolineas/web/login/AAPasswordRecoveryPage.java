@@ -1,5 +1,8 @@
 package kbee.aerolineas.web.login;
 
+import org.apache.wicket.request.cycle.RequestCycle;
+import javax.servlet.http.HttpServletRequest;
+import com.novamens.kbee.security.twofactor.TwoFactorContextRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -265,6 +268,9 @@ public class AAPasswordRecoveryPage extends AbstractKbeeWebPage {
 						return;
 					}
 
+					// with a second factor, the recovery must not open a web session
+					TwoFactorContextRepository.beforeAuthentication(Long.valueOf(user.getId().toString()),
+							(HttpServletRequest) RequestCycle.get().getRequest().getContainerRequest());
 					ServiceLocator.getService(SecurityService.class).authenticate(user.getName());
 					// only one user instance per session: the one in the user profile
 					UserProfile profile = getContentDao().findUserProfileByUser(user);

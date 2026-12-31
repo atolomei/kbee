@@ -1,4 +1,4 @@
-package com.novamens.kbee.idoc.webapi;
+package kbee.api;
 
 import com.google.gson.Gson;
 import com.novamens.kbee.domain.KbeeDomain;
