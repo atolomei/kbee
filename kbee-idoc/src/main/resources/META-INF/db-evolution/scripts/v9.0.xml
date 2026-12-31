@@ -46,6 +46,54 @@
         </createTable>
     </changeSet>
 
+    <!-- Segundo factor obligatorio y cambio de la password asignada por otra persona -->
+    <changeSet id="users_two_factor_required" author="aferraria">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="users" columnName="two_factor_required"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="two_factor_required" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet id="users_password_change_required" author="aferraria">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="users" columnName="password_change_required"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="password_change_required" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <!-- Codigo enviado por email antes de activar el segundo factor obligatorio -->
+    <changeSet id="user_two_factor_email" author="aferraria">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="user_two_factor_email"/></not>
+        </preConditions>
+        <createTable tableName="user_two_factor_email">
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_two_factor_email_pkey"/>
+            </column>
+            <column name="code_hash" type="varchar(64)"/>
+            <column name="expires_at" type="timestamp with time zone"/>
+            <column name="failed_attempts" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sent_at" type="timestamp with time zone">
+                <constraints nullable="false"/>
+            </column>
+            <column name="window_start" type="timestamp with time zone">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sent_count" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
 
 
 

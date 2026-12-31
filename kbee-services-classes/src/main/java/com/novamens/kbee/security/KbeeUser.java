@@ -111,6 +111,13 @@ public class KbeeUser extends KbeePrincipal implements User, Identifiable, Domai
 
 	@Column(name = "is_billable")
 	private boolean isBillable;
+
+	@Column(name = "two_factor_required")
+	private boolean twoFactorRequired;
+
+	/** The current password was assigned by somebody else, see {@link #setOwnPassword} */
+	@Column(name = "password_change_required")
+	private boolean passwordChangeRequired;
 	
 	public KbeeUser() {
 		this(null);
@@ -386,9 +393,34 @@ public class KbeeUser extends KbeePrincipal implements User, Identifiable, Domai
 		this.name=username;
 	}
 
+	/** Password assigned by an administrator or a process. For the one chosen by the user: {@link #setOwnPassword} */
 	public void setPassword(String password) {
 		this.passwordClear=password;
 		this.password = password==null ? null : encode(password);
+		this.passwordChangeRequired = password!=null;
+	}
+
+	/** Password chosen by the user */
+	public void setOwnPassword(String password) {
+		setPassword(password);
+		this.passwordChangeRequired = false;
+	}
+
+	public boolean isPasswordChangeRequired() {
+		return passwordChangeRequired;
+	}
+
+	public void setPasswordChangeRequired(boolean value) {
+		this.passwordChangeRequired = value;
+	}
+
+	/** The user has to activate the second factor to log in to the web, see TwoFactorLogin */
+	public boolean isTwoFactorRequired() {
+		return twoFactorRequired;
+	}
+
+	public void setTwoFactorRequired(boolean value) {
+		this.twoFactorRequired = value;
 	}
 	
 	public void setEncodedPassword(String password) {

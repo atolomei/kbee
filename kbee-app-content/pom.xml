@@ -61,12 +61,6 @@
 			<artifactId>kbee-api-server</artifactId>
 				<version>${kbee-version}</version>
 		</dependency>
-		<!-- Codigo QR del segundo factor (UserTwoFactorEditor) -->
-		<dependency>
-			<groupId>com.google.zxing</groupId>
-			<artifactId>core</artifactId>
-			<version>3.5.3</version>
-		</dependency>
 	</dependencies>
 	
 </project>

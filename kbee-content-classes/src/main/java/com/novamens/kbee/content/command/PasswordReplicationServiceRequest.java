@@ -23,10 +23,12 @@ public class PasswordReplicationServiceRequest  extends AbstractServiceRequest {
 
     String password;
     Serializable updatedId;
+    boolean changeRequired;
 
     public PasswordReplicationServiceRequest(KbeeUser user) {
         password = user.getPasswordClear();
         updatedId = user.getId();
+        changeRequired = user.isPasswordChangeRequired();
     }
 
     @Override
@@ -45,6 +47,7 @@ public class PasswordReplicationServiceRequest  extends AbstractServiceRequest {
                     txlogger.info(new SecurityUpdateEvent(user, "Password replicated for email '" + email +"'"));
 
                     user.setPassword(password);
+                    user.setPasswordChangeRequired(changeRequired);
                     contentDao.save(user);
                 }
             }

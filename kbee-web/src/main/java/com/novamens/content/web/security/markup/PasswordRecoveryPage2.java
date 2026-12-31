@@ -371,7 +371,7 @@ public class PasswordRecoveryPage2 extends AbstractKbeeWebPage {
 						// solo una instancia de usuario por sesion: la del profile de usario
 						UserProfile profile = getContentDao().findUserProfileByUser(user);
 						user = (KbeeUser)profile.getUser();
-						user.setPassword(getPassword());
+						user.setOwnPassword(getPassword());
 						try {
 							List<String> ulist = new ArrayList<String>();
 							ulist.add("Password Reset");

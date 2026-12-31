@@ -21,6 +21,7 @@ import com.novamens.content.web.integration.FileUploadPage;
 import com.novamens.content.web.report.markup.ReportSubscriptionPage;
 import com.novamens.content.web.security.login.LoginSimplePage;
 import com.novamens.content.web.security.login.TwoFactorPage;
+import com.novamens.content.web.security.login.TwoFactorSetupPage;
 import com.novamens.content.web.security.markup.*;
 
 import com.novamens.content.web.workflow.markup.batch.TaskBatchCreatePage;
@@ -710,6 +711,7 @@ public abstract class BaseWebApplication extends SpringWebApplication {
 
         
         mount(new MountedBeanMapper("/twofactor", new PageBeanResolver("twofactor-page", TwoFactorPage.class)));
+        mount(new MountedBeanMapper("/twofactor/setup", new PageBeanResolver("twofactor-setup-page", TwoFactorSetupPage.class)));
 
         mount(new MountedBeanMapper("/forgotpassword",  new PageBeanResolver("forgotpassword-page", ForgotPasswordPage.class)));
 

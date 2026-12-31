@@ -275,7 +275,7 @@ public class AAPasswordRecoveryPage extends AbstractKbeeWebPage {
 					// only one user instance per session: the one in the user profile
 					UserProfile profile = getContentDao().findUserProfileByUser(user);
 					user = (KbeeUser) profile.getUser();
-					user.setPassword(getPassword());
+					user.setOwnPassword(getPassword());
 					try {
 						List<String> ulist = new ArrayList<String>();
 						ulist.add("Password Reset");

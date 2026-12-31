@@ -1,0 +1,27 @@
+<wicket:panel>
+    <div class="loginmodal-container-idoc idoc">
+        <div class="login-container">
+            <div class="logo-container"><img class="logo" wicket:id="logo"/></div>
+
+            <form action="/twofactor/check" method="post" class="login-form" autocomplete="off">
+                <div class="col-xs-12" style="text-align: center;">
+                    <h4><wicket:message key="title"/></h4>
+                    <p><wicket:message key="instructions"/></p>
+                </div>
+                <div class="col-xs-12">
+                    <label for="code" class="sr-only"><wicket:message key="code"/></label>
+                    <input id="code" name="code" type="text" class="form-control" style="text-align: center;" maxlength="24"
+                           autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required="required" autofocus="autofocus"/>
+                </div>
+                <div style="text-align: center; margin:30px 0;" class="col-xs-12">
+                    <button type="submit" class="btn btn-primary fullw login loginmodal-submit"><wicket:message key="submit"/></button>
+                </div>
+                <div wicket:id="error-container" class="alert alert-danger col-xs-12" role="alert" style="text-align:center;"><span wicket:id="error"/></div>
+                <div style="text-align: center;" class="col-xs-12">
+                    <p><wicket:message key="recovery"/></p>
+                    <a href="/login"><wicket:message key="back"/></a>
+                </div>
+            </form>
+        </div>
+    </div>
+</wicket:panel>

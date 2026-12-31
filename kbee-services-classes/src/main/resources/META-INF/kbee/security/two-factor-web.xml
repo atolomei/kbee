@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Second factor of the login form. Imported by the web security contexts (applicationContext.xml and the
+     applicationContextOverride.xml of each client); it is not part of the core context. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="twoFactorLogin" class="com.novamens.kbee.security.twofactor.TwoFactorLogin">
+		<property name="sessionRegistry" ref="sessionRegistry"/>
+	</bean>
+
+	<bean id="twoFactorContextRepository" class="com.novamens.kbee.security.twofactor.TwoFactorContextRepository"/>
+
+	<bean id="twoFactorFilter" class="com.novamens.kbee.security.twofactor.TwoFactorFilter">
+		<property name="login" ref="twoFactorLogin"/>
+	</bean>
+</beans>

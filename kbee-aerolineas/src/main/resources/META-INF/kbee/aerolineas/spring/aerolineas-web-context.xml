@@ -19,6 +19,8 @@
 	
 	<bean id="twofactor-page" class="kbee.aerolineas.web.login.AATwoFactorPage" scope="prototype"></bean>
 	
+	<bean id="twofactor-setup-page" class="kbee.aerolineas.web.login.AATwoFactorSetupPage" scope="prototype"></bean>
+	
 	<bean id="forgotpassword-page" class="kbee.aerolineas.web.login.AAForgotPasswordPage" scope="prototype"></bean>
 	
 	<bean id="passwordrecovery-page" class="kbee.aerolineas.web.login.AAPasswordRecoveryPage" scope="prototype"></bean>

@@ -486,6 +486,24 @@ public class UserEditor extends DomainObjectEditor<UserProfile> {
 			}
 		});
 		
+		form.add(new BooleanSwitchField("usertwofactorrequired",	new PropertyModel<Boolean>(this, "twoFactorRequired")) {
+			@Override
+			public boolean isBorder() {
+				return true;
+			}
+			@Override
+			public boolean isVisible() {
+				return !ismyaccount && role_security;
+			}
+			@Override
+			protected IModel<String> getHelpText() {
+				String email = UserEditor.this.getModelObject().getPerson().getEmail();
+				if (email==null || email.isBlank())
+					return new StringResourceModel("usertwofactorrequired.noemail", UserEditor.this, null);
+				return super.getHelpText();
+			}
+		});
+		
 		form.add(new BooleanSwitchField("usersendemail", 			new PropertyModel<Boolean>(this, "sendFilesEmail")) {
 			@Override
 			public boolean isBorder() {
@@ -636,6 +654,14 @@ public class UserEditor extends DomainObjectEditor<UserProfile> {
 	
 	public void setChangePasswordEnabled(boolean value) {
 		getModelObject().setChangePasswordEnabled(value);
+	}
+
+	public boolean isTwoFactorRequired() {
+		return ((KbeeUser) getUser()).isTwoFactorRequired();
+	}
+
+	public void setTwoFactorRequired(boolean value) {
+		((KbeeUser) getUser()).setTwoFactorRequired(value);
 	}
 
 	public void setEmailNotifications(boolean b) {

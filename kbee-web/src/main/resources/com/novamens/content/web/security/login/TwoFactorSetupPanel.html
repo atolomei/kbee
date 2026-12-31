@@ -1,0 +1,56 @@
+<wicket:panel>
+<div class="loginmodal-container-idoc idoc">
+<div class="login-container" style="text-align: center;">
+<div class="logo-container"><img class="logo" wicket:id="logo"/></div>
+<div class="" style="margin-bottom: 15px;"><strong><wicket:message key="title"/></strong><br/><span wicket:id="step-title"></span></div>
+<div wicket:id="error-container" class="alert alert-danger" role="alert"><span wicket:id="error"></span></div>
+
+<div wicket:id="no-email" class="alert alert-danger" role="alert"><wicket:message key="email.missing"/></div>
+
+<form wicket:id="email-verify" autocomplete="off">
+	<div style="margin-bottom: 15px;">
+		<input wicket:id="code" type="text" class="form-control" maxlength="12" inputmode="numeric" autocomplete="one-time-code" wicket:message="aria-label:email.code,placeholder:email.code"/>
+	</div>
+	<div style="margin-bottom: 15px;"><button type="submit" class="btn btn-primary login"><wicket:message key="continue"/></button></div>
+</form>
+<form wicket:id="email-send" autocomplete="off">
+	<p class="" wicket:id="email"></p>
+	<div style="margin-bottom: 15px;"><button type="submit" class="btn btn-default btn-secondary"><span wicket:id="send"></span></button></div>
+</form>
+
+<form wicket:id="password-step" autocomplete="off">
+	<p class=""><wicket:message key="password.instructions"/></p>
+	<div style="margin-bottom: 15px;">
+		<input wicket:id="password" type="password" class="form-control" autocomplete="new-password" wicket:message="aria-label:password.new,placeholder:password.new"/>
+	</div>
+	<div style="margin-bottom: 15px;">
+		<input wicket:id="password-check" type="password" class="form-control" autocomplete="new-password" wicket:message="aria-label:password.check,placeholder:password.check"/>
+	</div>
+	<div style="margin-bottom: 15px;"><button type="submit" class="btn btn-primary login"><wicket:message key="continue"/></button></div>
+</form>
+
+<form wicket:id="app-step" autocomplete="off">
+	<p class=""><wicket:message key="app.install"/></p>
+	<p class=""><wicket:message key="app.scan"/></p>
+	<div wicket:id="qr" style="margin-bottom: 15px;"></div>
+	<p class=""><wicket:message key="app.manual"/> <code wicket:id="secret"></code></p>
+	<p class=""><wicket:message key="app.confirm"/></p>
+	<div style="margin-bottom: 15px;">
+		<input wicket:id="code" type="text" class="form-control" maxlength="12" inputmode="numeric" autocomplete="one-time-code" wicket:message="aria-label:app.code,placeholder:app.code"/>
+	</div>
+	<div style="margin-bottom: 15px;"><button type="submit" class="btn btn-primary login"><wicket:message key="continue"/></button></div>
+</form>
+
+<div wicket:id="codes-step">
+	<p class=""><wicket:message key="codes.instructions"/></p>
+	<pre wicket:id="codes" style="text-align: center;"></pre>
+	<form action="/twofactor/complete" method="post">
+		<p class=""><label><input type="checkbox" required="required"/> <wicket:message key="codes.saved"/></label></p>
+		<div style="margin-bottom: 15px;"><button type="submit" class="btn btn-primary login"><wicket:message key="codes.finish"/></button></div>
+	</form>
+</div>
+
+<div style="margin-bottom: 15px;"><a class="" href="/login"><wicket:message key="back"/></a></div>
+</div>
+</div>
+</wicket:panel>

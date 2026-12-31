@@ -339,7 +339,10 @@ public class UserPasswordEditor extends DomainObjectEditor<UserProfile> {
 
 	public void setPassword1(String password) {
 
-		((KbeeUser) this.getUserUnderEdition()).setPassword(password);
+		if (is_my_account)
+			((KbeeUser) this.getUserUnderEdition()).setOwnPassword(password);
+		else
+			((KbeeUser) this.getUserUnderEdition()).setPassword(password);
 		((KbeeUser) this.getUserUnderEdition()).setPasswordLastModifiedDate(OffsetDateTime.now());
 		
 		
