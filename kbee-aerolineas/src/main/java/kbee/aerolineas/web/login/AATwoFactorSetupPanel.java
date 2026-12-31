@@ -3,7 +3,7 @@ package kbee.aerolineas.web.login;
 import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.request.resource.PackageResourceReference;
 
-import com.novamens.content.web.security.login.TwoFactorSetupPanel;
+import kbee.web.security.login.TwoFactorSetupPanel;
 
 /** {@link TwoFactorSetupPanel} with the markup of {@link AALoginPanel}; the texts are inherited */
 public class AATwoFactorSetupPanel extends TwoFactorSetupPanel {

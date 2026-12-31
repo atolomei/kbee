@@ -1,4 +1,4 @@
-package com.novamens.content.web.security.login;
+package kbee.web.security.login;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;

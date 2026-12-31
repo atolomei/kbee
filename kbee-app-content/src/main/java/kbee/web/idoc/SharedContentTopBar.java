@@ -11,7 +11,6 @@ import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.IModel;
 
 import com.novamens.content.base.Content;
-import com.novamens.content.web.security.login.LoginSimplePage;
 import com.novamens.kbee.wicket.services.BrandingWebService;
 import com.novamens.service.BrandingService;
 import com.novamens.service.ServiceLocator;
@@ -19,6 +18,7 @@ import com.novamens.wicket.markup.html.panel.KBPanel;
 
 import kbee.web.application.PageBeanResolver;
 import kbee.web.nav.NavBarUserMenu;
+import kbee.web.security.login.LoginSimplePage;
 
 @SuppressWarnings("serial")
 public class SharedContentTopBar extends KBPanel {

@@ -10,7 +10,6 @@ import com.novamens.content.dao.PortalDao;
 import com.novamens.content.entity.Person;
 import com.novamens.content.user.UserProfile;
 import com.novamens.content.user.UserService;
-import com.novamens.content.web.security.login.LoginSimplePage;
 import com.novamens.dom.ObjectState;
 import com.novamens.security.User;
 import com.novamens.service.SecurityService;
@@ -19,6 +18,7 @@ import com.novamens.service.ServiceLocator;
 import kbee.web.application.PageBeanResolver;
 import kbee.web.dashboard.DashboardFactoryHomePage;
 import kbee.web.dashboard.DashboardHomePage;
+import kbee.web.security.login.LoginSimplePage;
 import kbee.web.service.ApplicationSiteMapService;
 import kbee.web.service.PortalPanelService;
 

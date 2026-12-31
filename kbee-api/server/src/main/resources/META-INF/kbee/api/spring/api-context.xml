@@ -81,6 +81,9 @@
 	<bean id="search-rag-handler" class="kbee.api.handler.RagSearchHandler" scope="prototype"/>
 	
 	<bean id="query-execution-lexical-handler" class="kbee.api.handler.LexicalExecutionHandler" scope="prototype"/>
+	
+	<bean id="query-execution-rag-handler" class="kbee.api.handler.RagExecutionHandler" scope="prototype"/>
+	
 		
 	<bean id="ApiMoveCommand" class="com.novamens.kbee.content.webapi.command.MoveCommand" scope= "prototype">
 		<property name="queue" ref="ApiMoveQueue"/>

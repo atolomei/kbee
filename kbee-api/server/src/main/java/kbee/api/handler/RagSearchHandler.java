@@ -1,6 +1,8 @@
 package kbee.api.handler;
 
 
+import java.util.UUID;
+
 import com.novamens.service.ServiceLocator;
 
 import kbee.api.model.ApiEvent;
@@ -22,6 +24,13 @@ public class RagSearchHandler implements SearchHandler {
 	  	
         if (search.getOptions() == null ||
         	!Boolean.FALSE.equals(search.getOptions().isAudit())) {
+        	
+        	String queryId = (String)response
+        		.getMetainfo()
+        		.get("queryId");
+        	
+        	search.setQueryId(UUID.fromString(queryId));
+        	
         	ApiEvent<ApiSearch> event = ApiEvent.<ApiSearch>builder()
         		.type(ApiEventType.Search)
         		.object(search)

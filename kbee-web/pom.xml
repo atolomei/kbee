@@ -63,12 +63,6 @@
 			<artifactId>kbee-wfc-web</artifactId>
 			<version>${kbee-version}</version>
 		</dependency>
-		<!-- Codigo QR del segundo factor (TwoFactorQr) -->
-		<dependency>
-			<groupId>com.google.zxing</groupId>
-			<artifactId>core</artifactId>
-			<version>3.5.3</version>
-		</dependency>
 
 
 	</dependencies>

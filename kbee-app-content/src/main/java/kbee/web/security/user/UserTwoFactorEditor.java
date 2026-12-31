@@ -15,7 +15,6 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
 
 import com.novamens.content.user.UserProfile;
-import com.novamens.content.web.security.login.TwoFactorQr;
 import com.novamens.kbee.security.twofactor.TwoFactorResult;
 import com.novamens.kbee.security.twofactor.TwoFactorService;
 import com.novamens.security.User;
@@ -23,6 +22,7 @@ import com.novamens.service.SecurityService;
 import com.novamens.service.ServiceLocator;
 
 import kbee.util.logging.Logger;
+import kbee.web.security.login.TwoFactorQr;
 
 /**
  * Second factor of the web login. The users turn it on and off in their own account; a security administrator can

@@ -64,6 +64,13 @@
 
 	<dependencies>
 
+		<!-- Codigo QR del segundo factor (TwoFactorQr) -->
+		<dependency>
+			<groupId>com.google.zxing</groupId>
+			<artifactId>core</artifactId>
+			<version>3.5.3</version>
+		</dependency>
+
 		<dependency>
 			<groupId>com.novamens</groupId>
 			<artifactId>kbee-wfc-consoles</artifactId>

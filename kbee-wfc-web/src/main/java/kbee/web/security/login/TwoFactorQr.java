@@ -1,4 +1,4 @@
-package com.novamens.content.web.security.login;
+package kbee.web.security.login;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
